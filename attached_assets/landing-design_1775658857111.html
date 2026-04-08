@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Lumen — Landing Page Design</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   DESIGN TOKENS — strictly from the provided design system
+   Nothing outside the palette / type / radius / spacing /
+   shadow scales shown in the reference is used.
+   ========================================================= */
+:root{
+  /* ---- palette (chips from the provided color scheme) ---- */
+  --teal-900:  #134847;   /* darkest teal chip          */
+  --teal-800:  #1f5f5e;   /* dark teal chip             */
+  --teal-700:  #247571;   /* CANVAS — user specified    */
+  --teal-600:  #2a7c7a;   /* mid-dark teal chip         */
+  --teal-500:  #3e9592;   /* mid teal chip              */
+  --teal-400:  #5aadac;   /* lighter mid teal           */
+  --teal-300:  #7fc6bf;   /* light teal                 */
+  --mint-200:  #a8dbd5;   /* light mint                 */
+  --mint-100:  #cceae6;   /* very light mint            */
+  --mint-050:  #e7f6f4;   /* near-white mint            */
+  --ivory:     #f3f8f7;   /* off-white chip             */
+
+  --navy-800:  #163a52;   /* dark navy chip             */
+  --navy-700:  #1c4a64;   /* navy chip                  */
+  --forest:    #214f3d;   /* forest green chip          */
+
+  --danger:    #c96a6a;   /* danger red chip from system*/
+
+  /* ---- semantic roles (derived only from the chips above) ---- */
+  --bg:              var(--teal-700);
+  --surface:         var(--teal-800);
+  --surface-hi:      var(--teal-900);
+  --border:          rgba(207, 234, 230, 0.14);
+  --border-strong:   rgba(207, 234, 230, 0.28);
+
+  --text-hi:         var(--ivory);
+  --text:            var(--mint-100);
+  --text-mid:        var(--mint-200);
+  --text-low:        var(--teal-300);
+
+  --accent:          var(--mint-100);   /* Primary on dark canvas */
+  --accent-on:       var(--teal-900);   /* text color on accent   */
+  --accent-soft:     var(--teal-500);
+
+  /* ---- radius scale (from system: Pill / None / Small / Medium) ---- */
+  --r-none:  0;
+  --r-sm:    6px;
+  --r-md:    14px;
+  --r-pill:  999px;
+
+  /* ---- spacing scale (from system: 4 / 8 / 16 / 24 / 32 / 40 / 56 / 80) ---- */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 16px;
+  --s-4: 24px;
+  --s-5: 32px;
+  --s-6: 40px;
+  --s-7: 56px;
+  --s-8: 80px;
+
+  /* ---- shadow scale (from system: Small / Medium / Large — flat drop shadows) ---- */
+  --shadow-sm: 0 1px 2px rgba(6, 30, 29, 0.25);
+  --shadow-md: 0 6px 16px rgba(6, 30, 29, 0.30);
+  --shadow-lg: 0 16px 40px rgba(6, 30, 29, 0.35);
+}
+
+/* =========================================================
+   BASE
+   ========================================================= */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background: #0b2a29; /* framing gutter (outside the design canvas) */
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  padding: var(--s-6) 0;
+}
+
+/* The design canvas — fixed-width frame (design artifact, not a responsive site) */
+.canvas{
+  width: 1440px;
+  margin: 0 auto;
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+
+/* Frame label above the canvas */
+.frame-label{
+  width: 1440px;
+  margin: 0 auto var(--s-3);
+  color: rgba(207, 234, 230, 0.55);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Content wrapper inside canvas */
+.wrap{
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--s-8);
+}
+
+/* =========================================================
+   TYPOGRAPHY — Inter only (sans-serif), per system H1 style
+   ========================================================= */
+h1, h2, h3, h4{
+  font-family: 'Inter', sans-serif;
+  color: var(--text-hi);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+h1{ font-size: 72px; line-height: 1.05; font-weight: 600; letter-spacing: -0.025em; }
+h2{ font-size: 44px; line-height: 1.1;  font-weight: 600; letter-spacing: -0.02em;  }
+h3{ font-size: 20px; line-height: 1.3;  font-weight: 600; }
+h4{ font-size: 15px; line-height: 1.4;  font-weight: 600; }
+
+p{ margin: 0; font-size: 16px; line-height: 1.55; color: var(--text); }
+.lead{ font-size: 18px; line-height: 1.55; color: var(--text-mid); }
+.small{ font-size: 13px; color: var(--text-low); }
+
+/* Eyebrow label */
+.eyebrow{
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-pill);
+  background: rgba(207, 234, 230, 0.08);
+  border: 1px solid var(--border);
+  color: var(--mint-100);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.eyebrow .dot{
+  width: 6px; height: 6px; border-radius: var(--r-pill);
+  background: var(--teal-400);
+}
+
+/* =========================================================
+   BUTTONS — pill, flat fill, from the system's 4 states.
+   On dark canvas, Primary inverts to light mint for contrast,
+   using only palette chips.
+   ========================================================= */
+.btn{
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: 14px 24px;
+  border-radius: var(--r-pill);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: var(--shadow-sm);
+}
+.btn-primary{
+  background: var(--accent);
+  color: var(--accent-on);
+}
+.btn-secondary{
+  background: var(--teal-500);
+  color: var(--mint-050);
+}
+.btn-tertiary{
+  background: transparent;
+  color: var(--mint-100);
+  border-color: var(--border-strong);
+  box-shadow: none;
+}
+.btn-danger{
+  background: var(--danger);
+  color: var(--mint-050);
+}
+.btn-lg{ padding: 16px 28px; font-size: 15px; }
+
+/* =========================================================
+   NAV
+   ========================================================= */
+.nav{
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--s-8);
+  border-bottom: 1px solid var(--border);
+}
+.logo{
+  display: flex; align-items: center; gap: var(--s-2);
+  color: var(--text-hi); font-weight: 700; font-size: 18px; letter-spacing: -0.01em;
+}
+.logo-mark{
+  width: 28px; height: 28px; border-radius: var(--r-sm);
+  background: var(--mint-100);
+  position: relative;
+}
+.logo-mark::after{
+  content:""; position:absolute; inset: 7px; border-radius: 2px;
+  background: var(--teal-700);
+}
+.nav-links{
+  display: flex; gap: var(--s-6);
+  font-size: 14px; color: var(--text-mid); font-weight: 500;
+}
+.nav-actions{ display: flex; align-items: center; gap: var(--s-3); }
+.nav-actions .signin{ color: var(--text-mid); font-size: 14px; font-weight: 500; }
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.hero{
+  padding: var(--s-8) 0 var(--s-8);
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: var(--s-8);
+  align-items: center;
+}
+.hero h1{ margin-top: var(--s-4); }
+.hero .lead{ margin-top: var(--s-4); max-width: 560px; }
+.hero-actions{ display: flex; gap: var(--s-3); margin-top: var(--s-6); }
+
+.hero-stats{
+  display: flex;
+  gap: var(--s-7);
+  margin-top: var(--s-7);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--border);
+}
+.stat-n{
+  font-family: 'Inter', sans-serif;
+  font-size: 34px;
+  font-weight: 600;
+  color: var(--text-hi);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.stat-l{ font-size: 12px; color: var(--text-low); margin-top: var(--s-2); letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* Hero side card — composed from system primitives only */
+.hero-card{
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: var(--s-5);
+  box-shadow: var(--shadow-md);
+}
+.hero-card .card-head{
+  display: flex; justify-content: space-between; align-items: center;
+  padding-bottom: var(--s-4);
+  border-bottom: 1px solid var(--border);
+}
+.hero-card .card-title{ color: var(--text-hi); font-size: 15px; font-weight: 600; }
+.hero-card .card-status{
+  font-size: 11px; text-transform: uppercase; letter-spacing: .08em;
+  color: var(--mint-100);
+  background: rgba(207, 234, 230, 0.08);
+  padding: 4px var(--s-2);
+  border-radius: var(--r-pill);
+  border: 1px solid var(--border);
+}
+.hero-card .row{
+  display: flex; justify-content: space-between; align-items: center;
+  padding: var(--s-3) 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.hero-card .row:last-child{ border-bottom: none; }
+.hero-card .k{ color: var(--text-mid); }
+.hero-card .v{ color: var(--text-hi); font-weight: 600; }
+.bar{
+  height: 6px; border-radius: var(--r-pill);
+  background: rgba(207, 234, 230, 0.12);
+  overflow: hidden;
+  width: 100px;
+}
+.bar > i{
+  display: block; height: 100%;
+  background: var(--mint-100);
+  border-radius: var(--r-pill);
+}
+
+/* =========================================================
+   LOGO STRIP
+   ========================================================= */
+.logos{
+  padding: var(--s-6) 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.logos-label{
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-low);
+  margin-bottom: var(--s-5);
+}
+.logos-row{
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--s-6);
+  align-items: center;
+}
+.brand{
+  text-align: center;
+  color: var(--mint-200);
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: -0.005em;
+  opacity: 0.8;
+}
+
+/* =========================================================
+   SECTIONS
+   ========================================================= */
+section{ padding: var(--s-8) 0; }
+
+.section-head{ max-width: 720px; margin-bottom: var(--s-7); }
+.section-head .eyebrow{ margin-bottom: var(--s-4); }
+.section-head .lead{ margin-top: var(--s-3); }
+
+/* Capabilities grid */
+.caps{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s-4);
+}
+.card{
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: var(--s-5);
+  box-shadow: var(--shadow-sm);
+}
+.card .ico{
+  width: 44px; height: 44px;
+  border-radius: var(--r-sm);
+  background: var(--teal-600);
+  border: 1px solid var(--border-strong);
+  display: grid; place-items: center;
+  color: var(--mint-100);
+  margin-bottom: var(--s-4);
+}
+.card h3{ margin-bottom: var(--s-2); }
+.card p{ color: var(--text-mid); font-size: 14.5px; }
+.tag-row{ display: flex; gap: var(--s-2); flex-wrap: wrap; margin-top: var(--s-4); }
+.tag{
+  font-size: 11px;
+  color: var(--mint-100);
+  background: rgba(207, 234, 230, 0.07);
+  padding: 4px var(--s-2);
+  border-radius: var(--r-pill);
+  border: 1px solid var(--border);
+}
+
+/* Process steps */
+.steps{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--s-4);
+}
+.step{
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: var(--s-5);
+}
+.step-n{
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--teal-300);
+  font-weight: 600;
+  margin-bottom: var(--s-3);
+}
+.step h3{ margin-bottom: var(--s-2); font-size: 18px; }
+.step p{ color: var(--text-mid); font-size: 14px; }
+
+/* Work / case cards */
+.work{
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: var(--s-4);
+}
+.case{
+  background: var(--surface-hi);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: var(--s-6);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 320px;
+}
+.case .tag-row{ margin-top: 0; margin-bottom: var(--s-3); }
+.case h3{ font-size: 26px; line-height: 1.2; max-width: 420px; }
+.case-meta{
+  display: flex; gap: var(--s-6);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--border);
+  margin-top: var(--s-5);
+}
+.case-meta .k{
+  font-size: 28px; font-weight: 600; color: var(--text-hi);
+  display: block; line-height: 1; letter-spacing: -0.015em;
+}
+.case-meta .v{
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--text-low); margin-top: var(--s-2); display: block;
+}
+.case.wide{ grid-column: 1 / -1; min-height: 240px; }
+
+/* Metrics row */
+.metrics{
+  padding: var(--s-7) 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.metrics-grid{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--s-5);
+}
+.metric .n{
+  font-size: 56px;
+  font-weight: 600;
+  color: var(--text-hi);
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+.metric .l{
+  color: var(--text-mid);
+  font-size: 13px;
+  margin-top: var(--s-3);
+  max-width: 220px;
+  line-height: 1.5;
+}
+
+/* Testimonial */
+.quote-wrap{ max-width: 860px; margin: 0 auto; text-align: center; }
+.quote{
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 32px;
+  line-height: 1.35;
+  color: var(--text-hi);
+  letter-spacing: -0.015em;
+  margin-top: var(--s-5);
+}
+.attrib{
+  margin-top: var(--s-5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-3);
+  color: var(--text-mid);
+  font-size: 14px;
+}
+.avatar{
+  width: 40px; height: 40px; border-radius: var(--r-pill);
+  background: var(--teal-500);
+  border: 1px solid var(--border-strong);
+}
+.attrib .name{ color: var(--text-hi); font-weight: 600; }
+
+/* CTA section */
+.cta{
+  background: var(--surface-hi);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+.cta-inner{ max-width: 760px; margin: 0 auto; }
+.cta p{ color: var(--text-mid); margin: var(--s-4) auto var(--s-6); max-width: 520px; }
+.cta-buttons{ display: flex; justify-content: center; gap: var(--s-3); }
+
+/* Footer */
+footer{
+  padding: var(--s-7) 0 var(--s-6);
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+.foot-grid{
+  display: grid;
+  grid-template-columns: 1.4fr repeat(3, 1fr);
+  gap: var(--s-6);
+}
+.foot-about{ color: var(--text-mid); font-size: 13.5px; margin-top: var(--s-3); max-width: 320px; }
+.foot-col h4{
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-low);
+  font-weight: 600;
+  margin-bottom: var(--s-4);
+}
+.foot-col a{
+  display: block;
+  color: var(--text-mid);
+  font-size: 14px;
+  margin-bottom: var(--s-2);
+  text-decoration: none;
+}
+.foot-bottom{
+  margin-top: var(--s-6);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-low);
+  font-size: 12px;
+}
+</style>
+</head>
+<body>
+
+<div class="frame-label">
+  <span>LUMEN · LANDING · v1</span>
+  <span>1440 × auto · BG #247571</span>
+</div>
+
+<div class="canvas">
+
+  <!-- ================= NAV ================= -->
+  <nav class="nav">
+    <div class="logo">
+      <span class="logo-mark"></span>
+      Lumen
+    </div>
+    <div class="nav-links">
+      <span>Capabilities</span>
+      <span>Process</span>
+      <span>Work</span>
+      <span>Engagements</span>
+      <span>About</span>
+    </div>
+    <div class="nav-actions">
+      <span class="signin">Sign in</span>
+      <button class="btn btn-primary">Book intro →</button>
+    </div>
+  </nav>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero wrap">
+    <div>
+      <span class="eyebrow"><span class="dot"></span> AI-Native Marketing · 2026</span>
+      <h1>Marketing that thinks at the speed of your market.</h1>
+      <p class="lead">Lumen is an AI-native agency building always-on growth systems for ambitious brands. Strategy, creative and performance — orchestrated by a team of humans and specialized agents.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary btn-lg">Start a project →</button>
+        <button class="btn btn-tertiary btn-lg">See our work</button>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-n">142</div>
+          <div class="stat-l">Brands scaled</div>
+        </div>
+        <div>
+          <div class="stat-n">3.4×</div>
+          <div class="stat-l">Avg ROAS lift</div>
+        </div>
+        <div>
+          <div class="stat-n">72h</div>
+          <div class="stat-l">To first campaign</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="card-head">
+        <div class="card-title">Campaign Intelligence</div>
+        <div class="card-status">Live</div>
+      </div>
+      <div class="row">
+        <span class="k">Meta Ads</span>
+        <span class="bar"><i style="width:82%"></i></span>
+        <span class="v">$24,812</span>
+      </div>
+      <div class="row">
+        <span class="k">Google Search</span>
+        <span class="bar"><i style="width:64%"></i></span>
+        <span class="v">$18,340</span>
+      </div>
+      <div class="row">
+        <span class="k">Lifecycle</span>
+        <span class="bar"><i style="width:48%"></i></span>
+        <span class="v">$9,205</span>
+      </div>
+      <div class="row">
+        <span class="k">Creator</span>
+        <span class="bar"><i style="width:36%"></i></span>
+        <span class="v">$6,110</span>
+      </div>
+      <div class="row">
+        <span class="k">Organic</span>
+        <span class="bar"><i style="width:72%"></i></span>
+        <span class="v">$21,490</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LOGO STRIP ================= -->
+  <div class="wrap">
+    <div class="logos">
+      <div class="logos-label">Trusted by emerging and enterprise brands</div>
+      <div class="logos-row">
+        <div class="brand">Northwind</div>
+        <div class="brand">Cascade</div>
+        <div class="brand">Orbital</div>
+        <div class="brand">Halcyon</div>
+        <div class="brand">Meridian</div>
+        <div class="brand">Archive</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= CAPABILITIES ================= -->
+  <section class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Capabilities</span>
+      <h2>A full-stack marketing team, amplified by agents.</h2>
+      <p class="lead">From positioning to performance, every workflow is powered by senior strategists and specialized AI agents running around the clock.</p>
+    </div>
+    <div class="caps">
+
+      <div class="card">
+        <div class="ico">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
+        </div>
+        <h3>Brand & Positioning</h3>
+        <p>Narrative, identity and messaging systems, built with customer research at scale.</p>
+        <div class="tag-row">
+          <span class="tag">Naming</span>
+          <span class="tag">Messaging</span>
+          <span class="tag">Identity</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="ico">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 20v-6"/></svg>
+        </div>
+        <h3>Growth Performance</h3>
+        <p>Paid media, SEO and CRO tuned by agents that never stop testing and optimizing.</p>
+        <div class="tag-row">
+          <span class="tag">Paid Social</span>
+          <span class="tag">SEM</span>
+          <span class="tag">CRO</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="ico">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4l8 16 2-7 7-2z"/></svg>
+        </div>
+        <h3>Creative Studio</h3>
+        <p>Generative design at campaign velocity — video, static, motion and copy.</p>
+        <div class="tag-row">
+          <span class="tag">Video</span>
+          <span class="tag">Ad Creative</span>
+          <span class="tag">Motion</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="ico">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+        </div>
+        <h3>Analytics & Attribution</h3>
+        <p>MMM, incrementality tests and real-time dashboards — decisions on evidence.</p>
+        <div class="tag-row">
+          <span class="tag">MMM</span>
+          <span class="tag">GA4</span>
+          <span class="tag">Looker</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="ico">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20V10M12 20V4M20 20v-6"/></svg>
+        </div>
+        <h3>Lifecycle & CRM</h3>
+        <p>Personalized, triggered journeys across email, SMS and in-app at 1:1 scale.</p>
+        <div class="tag-row">
+          <span class="tag">Klaviyo</span>
+          <span class="tag">Braze</span>
+          <span class="tag">Customer.io</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="ico">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>
+        </div>
+        <h3>AI Systems Build-out</h3>
+        <p>Custom agents, workflows and tooling integrated with your stack and data.</p>
+        <div class="tag-row">
+          <span class="tag">Agents</span>
+          <span class="tag">MCPs</span>
+          <span class="tag">Automations</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= PROCESS ================= -->
+  <section class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Process</span>
+      <h2>From kickoff to compounding growth in four weeks.</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-n">01 · WEEK 1</div>
+        <h3>Diagnose</h3>
+        <p>Deep-dive audit of your funnel, data, creative and category. Agents mine the research.</p>
+      </div>
+      <div class="step">
+        <div class="step-n">02 · WEEK 2</div>
+        <h3>Design</h3>
+        <p>Strategy, creative concepts and the custom agent stack we will deploy for your brand.</p>
+      </div>
+      <div class="step">
+        <div class="step-n">03 · WEEK 3</div>
+        <h3>Deploy</h3>
+        <p>Launch campaigns, build lifecycle flows and turn on always-on optimization loops.</p>
+      </div>
+      <div class="step">
+        <div class="step-n">04 · ONGOING</div>
+        <h3>Compound</h3>
+        <p>Weekly tests, monthly strategy, quarterly resets — with an agent team that never sleeps.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WORK ================= -->
+  <section class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Selected work</span>
+      <h2>Quiet execution. Loud results.</h2>
+    </div>
+    <div class="work">
+
+      <div class="case">
+        <div>
+          <div class="tag-row"><span class="tag">DTC · SKINCARE</span></div>
+          <h3>Rebuilding Halcyon's acquisition engine for profitable scale.</h3>
+        </div>
+        <div class="case-meta">
+          <div><span class="k">+212%</span><span class="v">Revenue Y/Y</span></div>
+          <div><span class="k">2.1×</span><span class="v">Blended ROAS</span></div>
+          <div><span class="k">−38%</span><span class="v">CAC</span></div>
+        </div>
+      </div>
+
+      <div class="case">
+        <div>
+          <div class="tag-row"><span class="tag">B2B · SAAS</span></div>
+          <h3>Orbital — a pipeline built by agents.</h3>
+        </div>
+        <div class="case-meta">
+          <div><span class="k">4.7×</span><span class="v">Qualified Pipe</span></div>
+          <div><span class="k">18d</span><span class="v">To Deal</span></div>
+        </div>
+      </div>
+
+      <div class="case wide">
+        <div>
+          <div class="tag-row"><span class="tag">MARKETPLACE</span></div>
+          <h3>Meridian: launching in 12 new markets with one creative team and 40 agents.</h3>
+        </div>
+        <div class="case-meta">
+          <div><span class="k">12</span><span class="v">Markets Live</span></div>
+          <div><span class="k">9k+</span><span class="v">Creatives Shipped</span></div>
+          <div><span class="k">−54%</span><span class="v">Production Cost</span></div>
+          <div><span class="k">+88%</span><span class="v">Signups</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= METRICS ================= -->
+  <section class="metrics">
+    <div class="wrap">
+      <div class="metrics-grid">
+        <div class="metric">
+          <div class="n">24/7</div>
+          <div class="l">Agents running your campaigns, around the clock.</div>
+        </div>
+        <div class="metric">
+          <div class="n">3.4×</div>
+          <div class="l">Average ROAS lift within the first 90 days.</div>
+        </div>
+        <div class="metric">
+          <div class="n">10×</div>
+          <div class="l">Creative output vs. traditional agencies.</div>
+        </div>
+        <div class="metric">
+          <div class="n">72h</div>
+          <div class="l">From brief to first live campaign.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TESTIMONIAL ================= -->
+  <section class="wrap">
+    <div class="quote-wrap">
+      <span class="eyebrow">Clients</span>
+      <p class="quote">"Lumen feels less like a vendor and more like a growth operating system that plugs into our team. The speed is unreal."</p>
+      <div class="attrib">
+        <div class="avatar"></div>
+        <div><span class="name">Mara Chen</span> · VP Growth, Halcyon</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section class="cta">
+    <div class="wrap cta-inner">
+      <span class="eyebrow">Let's build</span>
+      <h2 style="margin-top:24px">Your next growth chapter, written by humans and agents.</h2>
+      <p>Tell us about your brand, your goals and the bottlenecks you are facing. We come back in 48 hours with a diagnosis and a plan.</p>
+      <div class="cta-buttons">
+        <button class="btn btn-primary btn-lg">Book an intro call →</button>
+        <button class="btn btn-tertiary btn-lg">hello@lumen.ai</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <div class="logo">
+            <span class="logo-mark"></span>
+            Lumen
+          </div>
+          <p class="foot-about">An AI-native marketing agency building always-on growth systems for ambitious brands — from Series A to global category leaders.</p>
+        </div>
+        <div class="foot-col">
+          <h4>Agency</h4>
+          <a>Capabilities</a>
+          <a>Process</a>
+          <a>Work</a>
+          <a>Team</a>
+        </div>
+        <div class="foot-col">
+          <h4>Resources</h4>
+          <a>Field notes</a>
+          <a>Playbooks</a>
+          <a>Open roles</a>
+        </div>
+        <div class="foot-col">
+          <h4>Contact</h4>
+          <a>hello@lumen.ai</a>
+          <a>Brooklyn · London</a>
+          <a>LinkedIn</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <div>© 2026 Lumen Studio Inc.</div>
+        <div>Privacy · Terms</div>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>
