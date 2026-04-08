@@ -1,6 +1,5 @@
-import React from "react";
 import { motion } from "framer-motion";
-import { BookOpen, Briefcase, FileText, ArrowRight, Lightbulb, Users, Target, Palette } from "lucide-react";
+import { Briefcase, FileText, Lightbulb, Target, Palette } from "lucide-react";
 
 export default function Home() {
   return (
@@ -154,7 +153,7 @@ export default function Home() {
         <div className="space-y-4" data-testid="services-list">
           {[
             {
-              title: "Landing page copy based on The Hero's Journey — increase revenue and customers' attitude",
+              title: "Landing page copy based on The Hero's Journey: increase revenue and customers' attitude",
               links: ["case", "whitepaper"]
             },
             {
@@ -170,7 +169,7 @@ export default function Home() {
               links: []
             },
             {
-              title: "Help to solve any other problem or make any other decision in marketing",
+              title: "Just to help to solve any other problem or make any other decision in marketing",
               links: []
             }
           ].map((service, index) => (
@@ -193,6 +192,7 @@ export default function Home() {
                     <span 
                       key={link}
                       className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#134847] text-[#a8dbd5] border border-[rgba(207,234,230,0.14)] group-hover:border-[#3e9592]/50 transition-colors cursor-default"
+                      data-testid={`service-link-${index}-${link}`}
                     >
                       {link === 'case' ? <Briefcase size={12} /> : <FileText size={12} />}
                       {link}
@@ -204,18 +204,6 @@ export default function Home() {
           ))}
         </div>
       </section>
-
-      {/* FOOTER */}
-      <footer className="py-12 border-t border-[rgba(207,234,230,0.14)] bg-[#134847]">
-        <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
-          <div className="text-[#7fc6bf] text-sm">
-            © {new Date().getFullYear()} AI-Native Marketing. All rights reserved.
-          </div>
-          <a href="mailto:hello@example.com" className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#f3f8f7] text-[#134847] font-semibold text-sm hover:bg-[#cceae6] transition-colors" data-testid="footer-cta">
-            Say hi <ArrowRight size={16} />
-          </a>
-        </div>
-      </footer>
 
     </div>
   );
