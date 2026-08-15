@@ -1,21 +1,20 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { AlertCircle } from "lucide-react";
+import { Link } from "wouter";
 
+/** Собственная страница вместо прежней заглушки на Tailwind: стилей Tailwind
+ *  в проекте больше нет, оформление берётся из стилей сайта. */
 export default function NotFound() {
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gray-50">
-      <Card className="w-full max-w-md mx-4">
-        <CardContent className="pt-6">
-          <div className="flex mb-4 gap-2">
-            <AlertCircle className="h-8 w-8 text-red-500" />
-            <h1 className="text-2xl font-bold text-gray-900">404 Page Not Found</h1>
-          </div>
-
-          <p className="mt-4 text-sm text-gray-600">
-            Did you forget to add the page to the router?
-          </p>
-        </CardContent>
-      </Card>
+    <div className="hero-wrap">
+      <article className="case">
+        <h1 className="case__title">Page not found</h1>
+        <p className="case__lead">
+          There is nothing at this address. The page may have been moved or the link may be
+          mistyped.
+        </p>
+        <Link className="case__back" href="/">
+          ← Back to the main page
+        </Link>
+      </article>
     </div>
   );
 }

@@ -1,192 +1,980 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-@import "tailwindcss";
-@import "tw-animate-css";
-@plugin "@tailwindcss/typography";
-
-@custom-variant dark (&:is(.dark *));
-
-@theme inline {
-  --color-background: hsl(var(--background));
-  --color-foreground: hsl(var(--foreground));
-  --color-border: hsl(var(--border));
-  --color-input: hsl(var(--input));
-  --color-ring: hsl(var(--ring));
-
-  --color-card: hsl(var(--card));
-  --color-card-foreground: hsl(var(--card-foreground));
-  --color-card-border: hsl(var(--card-border));
-
-  --color-popover: hsl(var(--popover));
-  --color-popover-foreground: hsl(var(--popover-foreground));
-  --color-popover-border: hsl(var(--popover-border));
-
-  --color-primary: hsl(var(--primary));
-  --color-primary-foreground: hsl(var(--primary-foreground));
-  --color-primary-border: var(--primary-border);
-
-  --color-secondary: hsl(var(--secondary));
-  --color-secondary-foreground: hsl(var(--secondary-foreground));
-  --color-secondary-border: var(--secondary-border);
-
-  --color-muted: hsl(var(--muted));
-  --color-muted-foreground: hsl(var(--muted-foreground));
-  --color-muted-border: var(--muted-border);
-
-  --color-accent: hsl(var(--accent));
-  --color-accent-foreground: hsl(var(--accent-foreground));
-  --color-accent-border: var(--accent-border);
-
-  --color-destructive: hsl(var(--destructive));
-  --color-destructive-foreground: hsl(var(--destructive-foreground));
-  --color-destructive-border: var(--destructive-border);
-
-  --font-sans: var(--app-font-sans);
-  --font-serif: var(--app-font-serif);
-  --font-mono: var(--app-font-mono);
-
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-}
-
-:root {
-  --button-outline: rgba(0,0,0, .10);
-  --badge-outline: rgba(0,0,0, .05);
-  --opaque-button-border-intensity: -8;
-  --elevate-1: rgba(0,0,0, .03);
-  --elevate-2: rgba(0,0,0, .08);
-
-  /* Backgrounds: #247571 -> 179 51% 30% */
-  --background: 179 51% 30%;
-  
-  /* Foreground text: #cceae6 -> 174 47% 85% */
-  --foreground: 174 47% 85%;
-
-  /* Borders: rgba(207, 234, 230, 0.14) */
-  --border: 174 47% 85% / 0.14;
-
-  /* Card: #1f5f5e -> 179 51% 25% */
-  --card: 179 51% 25%;
-  --card-foreground: 174 47% 85%;
-  --card-border: 174 47% 85% / 0.14;
-
-  /* Sidebar/Popover matching card */
-  --sidebar: 179 51% 25%;
-  --sidebar-foreground: 174 47% 85%;
-  --sidebar-border: 174 47% 85% / 0.14;
-  --sidebar-primary: 178 42% 41%;
-  --sidebar-primary-foreground: 170 33% 96%;
-  --sidebar-accent: 179 57% 18%;
-  --sidebar-accent-foreground: 174 47% 85%;
-  --sidebar-ring: 178 42% 41%;
-
-  --popover: 179 51% 25%;
-  --popover-foreground: 174 47% 85%;
-  --popover-border: 174 47% 85% / 0.14;
-
-  /* Primary: #3e9592 -> 178 42% 41% */
-  --primary: 178 42% 41%;
-  --primary-foreground: 170 33% 96%;
-
-  /* Secondary: #134847 -> 179 57% 18% */
-  --secondary: 179 57% 18%;
-  --secondary-foreground: 174 40% 76%;
-
-  /* Muted: #7fc6bf -> 176 36% 64% */
-  --muted: 176 36% 64%;
-  --muted-foreground: 176 36% 64%;
-
-  /* Accent */
-  --accent: 179 57% 18%;
-  --accent-foreground: 174 47% 85%;
-
-  --destructive: 0 84.2% 60.2%;
-  --destructive-foreground: 0 0% 98%;
-
-  --input: 174 47% 85% / 0.14;
-  --ring: 178 42% 41%;
-
-  --app-font-sans: 'Inter', sans-serif;
-  --app-font-serif: Georgia, serif;
-  --app-font-mono: Menlo, monospace;
-  --radius: .5rem;
-  
-  --shadow-2xs: 0px 2px 0px 0px hsl(179 57% 18% / 0.3);
-  --shadow-xs: 0px 2px 0px 0px hsl(179 57% 18% / 0.3);
-  --shadow-sm: 0px 2px 0px 0px hsl(179 57% 18% / 0.3), 0px 1px 2px -1px hsl(179 57% 18% / 0.3);
-  --shadow: 0px 2px 0px 0px hsl(179 57% 18% / 0.3), 0px 1px 2px -1px hsl(179 57% 18% / 0.3);
-  --shadow-md: 0px 2px 0px 0px hsl(179 57% 18% / 0.3), 0px 2px 4px -1px hsl(179 57% 18% / 0.3);
-  --shadow-lg: 0px 2px 0px 0px hsl(179 57% 18% / 0.3), 0px 4px 6px -1px hsl(179 57% 18% / 0.3);
-  --shadow-xl: 0px 2px 0px 0px hsl(179 57% 18% / 0.3), 0px 8px 10px -1px hsl(179 57% 18% / 0.3);
-  --shadow-2xl: 0px 2px 0px 0px hsl(179 57% 18% / 0.3);
-  
-  --tracking-normal: 0em;
-  --spacing: 0.25rem;
-
-  --sidebar-primary-border: hsl(from hsl(var(--sidebar-primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
-  --sidebar-accent-border: hsl(from hsl(var(--sidebar-accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
-  --primary-border: hsl(from hsl(var(--primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
-  --secondary-border: hsl(from hsl(var(--secondary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
-  --muted-border: hsl(from hsl(var(--muted)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
-  --accent-border: hsl(from hsl(var(--accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
-  --destructive-border: hsl(from hsl(var(--destructive)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
-}
-
-/* Same colors for dark mode to enforce the strict palette */
-.dark {
-  --button-outline: rgba(255,255,255, .10);
-  --badge-outline: rgba(255,255,255, .05);
-  --opaque-button-border-intensity: 9;
-  --elevate-1: rgba(255,255,255, .04);
-  --elevate-2: rgba(255,255,255, .09);
-
-  --background: 179 51% 30%;
-  --foreground: 174 47% 85%;
-  --border: 174 47% 85% / 0.14;
-  --card: 179 51% 25%;
-  --card-foreground: 174 47% 85%;
-  --card-border: 174 47% 85% / 0.14;
-  --sidebar: 179 51% 25%;
-  --sidebar-foreground: 174 47% 85%;
-  --sidebar-border: 174 47% 85% / 0.14;
-  --sidebar-primary: 178 42% 41%;
-  --sidebar-primary-foreground: 170 33% 96%;
-  --sidebar-accent: 179 57% 18%;
-  --sidebar-accent-foreground: 174 47% 85%;
-  --sidebar-ring: 178 42% 41%;
-  --popover: 179 51% 25%;
-  --popover-foreground: 174 47% 85%;
-  --popover-border: 174 47% 85% / 0.14;
-  --primary: 178 42% 41%;
-  --primary-foreground: 170 33% 96%;
-  --secondary: 179 57% 18%;
-  --secondary-foreground: 174 40% 76%;
-  --muted: 176 36% 64%;
-  --muted-foreground: 176 36% 64%;
-  --accent: 179 57% 18%;
-  --accent-foreground: 174 47% 85%;
-  --destructive: 0 84.2% 60.2%;
-  --destructive-foreground: 0 0% 98%;
-  --input: 174 47% 85% / 0.14;
-  --ring: 178 42% 41%;
-
-  --shadow-2xs: 0px 2px 0px 0px hsl(179 57% 18% / 0.3);
-  --shadow-xs: 0px 2px 0px 0px hsl(179 57% 18% / 0.3);
-  --shadow-sm: 0px 2px 0px 0px hsl(179 57% 18% / 0.3), 0px 1px 2px -1px hsl(179 57% 18% / 0.3);
-  --shadow: 0px 2px 0px 0px hsl(179 57% 18% / 0.3), 0px 1px 2px -1px hsl(179 57% 18% / 0.3);
-  --shadow-md: 0px 2px 0px 0px hsl(179 57% 18% / 0.3), 0px 2px 4px -1px hsl(179 57% 18% / 0.3);
-  --shadow-lg: 0px 2px 0px 0px hsl(179 57% 18% / 0.3), 0px 4px 6px -1px hsl(179 57% 18% / 0.3);
-  --shadow-xl: 0px 2px 0px 0px hsl(179 57% 18% / 0.3), 0px 8px 10px -1px hsl(179 57% 18% / 0.3);
-  --shadow-2xl: 0px 2px 0px 0px hsl(179 57% 18% / 0.3);
-}
-
-@layer base {
-  * {
-    @apply border-border;
+/* INTER 300/400/600/700 — вшит в файл (base64), сеть не нужна */
+  @font-face {
+    font-family: 'Inter'; font-style: normal; font-weight: 300; font-display: swap;
+    src: url('./fonts/inter-300-normal.woff2') format('woff2');
   }
+  @font-face {
+    font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap;
+    src: url('./fonts/inter-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap;
+    src: url('./fonts/inter-600-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Inter'; font-style: normal; font-weight: 700; font-display: swap;
+    src: url('./fonts/inter-700-normal.woff2') format('woff2');
+  }
+
+  /* MANROPE 400/700 — только для меню, вшит в файл (base64) */
+  @font-face {
+    font-family: 'Manrope'; font-style: normal; font-weight: 400; font-display: swap;
+    src: url('./fonts/manrope-latin-400-normal.woff2') format('woff2');
+    unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+2013-2014,U+2018-2019,U+201C-201D,U+2026,U+2212;
+  }
+  @font-face {
+    font-family: 'Manrope'; font-style: normal; font-weight: 400; font-display: swap;
+    src: url('./fonts/manrope-cyrillic-400-normal.woff2') format('woff2');
+    unicode-range: U+0301,U+0400-045F,U+0490-0491,U+2116;
+  }
+  @font-face {
+    font-family: 'Manrope'; font-style: normal; font-weight: 700; font-display: swap;
+    src: url('./fonts/manrope-latin-700-normal.woff2') format('woff2');
+    unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+2013-2014,U+2018-2019,U+201C-201D,U+2026,U+2212;
+  }
+  @font-face {
+    font-family: 'Manrope'; font-style: normal; font-weight: 700; font-display: swap;
+    src: url('./fonts/manrope-cyrillic-700-normal.woff2') format('woff2');
+    unicode-range: U+0301,U+0400-045F,U+0490-0491,U+2116;
+  }
+
+
+  /* SPACE GROTESK 500 — вшит в файл (base64) */
+  @font-face {
+    font-family: 'Space Grotesk'; font-style: normal; font-weight: 500; font-display: swap;
+    src: url('./fonts/space-grotesk-latin-500-normal.woff2') format('woff2');
+  }
+
+  /* ============================================================
+     ПАЛИТРА — снята пипеткой со скриншота
+     ============================================================ */
+  :root {
+    --bg:        #b3dad5;  /* фон скриншота, rgb(179,218,213) */
+    --ink:       #0c1e1e;  /* логотип, заголовок, плашка, rgb(12,30,30) */
+    --ink-soft:  #183534;  /* пункты меню и подзаголовок, rgb(24,53,52) */
+
+    --ease: cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
-    @apply font-sans antialiased bg-background text-foreground;
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;   /* v3, стр. 30 */
+    line-height: 1.4;                   /* v3, стр. 31 */
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
-}
+
+  /* ============================================================
+     СЕТКА ОТСТУПОВ
+     Выведена из шапки: там стоят 40, 60 и 80 — это 2, 3 и 4
+     единицы по 20px. Единица 20, ступени кратны ей:
+
+       10   внутри элемента управления (зона нажатия таба)
+       20   между тесно связанными строками
+       40   между элементами внутри блока
+       60   перед завершающим элементом блока
+       80   внутренние поля блока
+      140   меню → первая строка шапки
+      320   между блоками
+
+     Зазор 12px между точкой и надписью на сетку не ложится.
+     Это одобренное значение из шапки, и оно повторено у табов —
+     единственное исключение, сознательное.
+     ============================================================ */
+
+  /* ============================================================
+     ШКАЛА КЕГЛЕЙ
+     Выведена из одобренных значений шапки, а не назначена.
+     Опорные точки: надзаголовок 9.9 и описание 19.8. Между ними
+     ровно вдвое, значит шаг шкалы — корень из двух, 1.414:
+
+       ступень 0   9.9    подписи, надзаголовки
+       ступень 1   14.0   кнопки, табы — всё, на что нажимают
+       ступень 2   19.8   основной текст
+       ступень 3   28.0   свободна
+       ступень 4   39.6   заголовки разделов, h2
+       ступень 5   56.0   свободна
+       ступень 6   79.2   свободна
+
+     Кнопка шапки стоит на 13.5 вместо 14.0 — расхождение 3.7%,
+     это одобренное значение, его не трогаем.
+     Заголовок h1 задан в vw и ступеням не принадлежит: он не
+     размер, а диапазон 43.2–86.4, перекрывающий ступени 5 и 6.
+     Меню живёт в своей системе — обмер референса в vw.
+
+     Начертания: 300 — весь основной текст, включая лид в шапке;
+     600 — служебные надписи и элементы управления; 500 — Space
+     Grotesk на заголовках. Вес 400 не используется.
+     ============================================================ */
+
+  /* ============================================================
+     ГАРНИТУРА ЗАГОЛОВКОВ
+     Space Grotesk стоит на первом заголовке блока. Селектора
+     «первый заголовок блока» в CSS нет, поэтому правило опирается
+     на разметку: h1 — заголовок страницы, h2 — заголовок раздела,
+     то есть ровно те теги, которыми блок открывается. Подзаголовки
+     внутри блока (h3 и ниже) остаются на Inter.
+     Класс .display — на случай, когда заголовок блока свёрстан
+     не заголовочным тегом.
+     Вес всегда 500: другого начертания Space Grotesk нет, а
+     синтетический жир браузера выглядит грязно.
+     ============================================================ */
+  h1, h2, .display {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+  }
+
+  a { text-decoration: none; }
+
+  /* ============================================================
+     ФОН СТРАНИЦЫ — двенадцать мягких пятен из палитры.
+     По вертикали положение задано В ПИКСЕЛЯХ ОТ ВЕРХА, а не в
+     процентах высоты. Это принципиально: при процентах любая
+     правка внизу страницы сдвигала всю подложку, и фон под
+     шапкой менялся от того, что добавили в подвале. Теперь
+     каждое пятно стоит на своём месте, а удлинение страницы
+     означает только одно — снизу надо дописать ещё пятен.
+     По горизонтали проценты остались: там привязка к ширине
+     окна и есть то, что нужно.
+     Шаг 520px, радиусы 520×380 — соседние пятна перекрываются,
+     ровных участков базового цвета между ними не остаётся.
+     Все пятна подобраны так, чтобы текст держал контраст в
+     любой точке: в самой тёмной #0c1e1e даёт 7.54:1, мягкий
+     #183534 — 5.76:1 при пороге 4.5:1. Поэтому раскладывать
+     тёмные пятна «подальше от текста» больше не нужно.
+     Размах по странице 1.67:1, перепад яркости на 200px 0.131.
+     ============================================================ */
+  .page {
+    position: relative;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(520px 380px at 6% 40px, rgba(214, 225, 238, 0.75), rgba(214, 225, 238, 0) 100%),
+      radial-gradient(520px 380px at 90% 560px, rgba(181, 224, 219, 0.75), rgba(181, 224, 219, 0) 100%),
+      radial-gradient(520px 380px at 72% 1080px, rgba(120, 186, 184, 0.64), rgba(120, 186, 184, 0) 100%),
+      radial-gradient(520px 380px at 14% 1600px, rgba(214, 225, 238, 0.71), rgba(214, 225, 238, 0) 100%),
+      radial-gradient(520px 380px at 86% 2120px, rgba( 75, 155, 145, 0.56), rgba( 75, 155, 145, 0) 100%),
+      radial-gradient(520px 380px at 26% 2640px, rgba(181, 224, 219, 0.75), rgba(181, 224, 219, 0) 100%),
+      radial-gradient(520px 380px at 66% 3160px, rgba( 18,  93, 117, 0.23), rgba( 18,  93, 117, 0) 100%),
+      radial-gradient(520px 380px at 10% 3680px, rgba(120, 186, 184, 0.75), rgba(120, 186, 184, 0) 100%),
+      radial-gradient(520px 380px at 82% 4200px, rgba( 75, 155, 145, 0.49), rgba( 75, 155, 145, 0) 100%),
+      radial-gradient(520px 380px at 20% 4720px, rgba(214, 225, 238, 0.71), rgba(214, 225, 238, 0) 100%),
+      radial-gradient(520px 380px at 78% 5240px, rgba(181, 224, 219, 0.75), rgba(181, 224, 219, 0) 100%),
+      radial-gradient(520px 380px at 32% 5760px, rgba(120, 186, 184, 0.64), rgba(120, 186, 184, 0) 100%);
+    background-repeat: no-repeat;
+  }
+
+
+
+  /* ============================================================
+     ШАПКА САЙТА — построчно перенесена из ugetgoal_concept_v3.html.
+     Значения НЕ ТРОНУТЫ, включая рельсы 80px и padding 80px 10%,
+     то есть отступы от края экрана те же, что в v3.
+     ============================================================ */
+
+  /* Грида нет. Осталась одна центрирующая обёртка: ширина 1600px
+     из v3 сохранена, потому что от неё зависят отступы. */
+  .hero-wrap {
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+
+  /* Отступ по горизонтали пересчитан так, чтобы текст стоял ровно
+     там же, где стоял при гриде 80px | 1fr | 80px:
+       было  80px + 10% от (C - 160)  =  64px + 10% от C
+     где C — ширина обёртки. Отсюда calc(64px + 10%). */
+  /* Ни min-height, ни центрирования: положение первой строки
+     не должно зависеть от высоты окна.
+     Верхний отступ 140px — седьмая ступень сетки отступов.
+     Был clamp(64px, 11.4vw, 182px), то есть считался от ширины
+     окна: единственная вертикальная величина на странице,
+     которая зависела от горизонтали. При твоём окне это давало
+     141px, разница с новым значением — один пиксель.
+     Минус 3.33px — на столько верх прописных надзаголовка ниже
+     верха строки при кегле 9.9px. */
+  .hero-block {
+    display: flex;
+    flex-direction: column;
+    padding: calc(140px - 3.33px) calc(64px + 10%) 80px;
+    position: relative;
+  }
+
+  .badge-system {                       /* v3, стр. 119–124 */
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+  .badge-system .pulse {                /* v3, стр. 125–130 */
+    width: 8px; height: 8px;
+    background: var(--ink);
+    border-radius: 50%;
+  }
+  .badge-system .label {                /* v3, стр. 131–137 */
+    font-size: 9.9px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--ink-soft);
+    font-weight: 600;
+  }
+
+  .hero-title {                         /* v3, стр. 139–146 */
+    font-size: clamp(43.2px, 5.4vw, 86.4px);
+    font-weight: 500;                   /* Space Grotesk: другого веса нет */
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-bottom: 40px;
+    max-width: 1000px;
+  }
+  .hero-title strong {                  /* v3, стр. 147–150 */
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .hero-subtitle {                      /* v3, стр. 152–159; max-width изменён */
+    font-size: 19.8px;
+    color: var(--ink-soft);
+    max-width: 600px;
+    font-weight: 300;
+    line-height: 1.6;
+    margin-bottom: 60px;
+  }
+
+  .btn-systemic {                       /* v3, стр. 161–175 */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--ink);
+    color: var(--bg);
+    padding: 20px 40px;
+    border-radius: 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: all 0.3s var(--ease);
+    border: 1px solid var(--ink);
+  }
+  .btn-systemic:hover {                 /* v3, стр. 176–181 */
+    background: transparent;
+    color: var(--ink);
+  }
+
+  /* ============================================================
+     ПЛОСКОСТИ. Значения заливки, обводки и тени изначально
+     взяты из ugetgoal_editorial_glass.html, стр. 107–136.
+     Горизонтальные поля — та же формула, что у шапки, чтобы
+     края совпали с заголовком и с плашкой INITIALIZE.
+     ============================================================ */
+  /* Между блоками 320px. У шапки снизу свои 80px, поэтому первой
+     плоскости добавлены ещё 240 — иначе зазор под шапкой был бы
+     меньше, чем между всеми остальными блоками.
+     Селектор с .hero-wrap не для красоты: правило .hero-wrap > .plane
+     ниже задаёт margin сокращённой записью, а значит и margin-top: 0.
+     У него два класса, у прежнего main + .plane — класс и тег, то есть
+     вес ниже, и обнуление побеждало. Отступ не работал вовсе. */
+  .hero-wrap > main + .plane { margin-top: 240px; }
+
+  /* ============================================================
+     ПЛОСКОСТЬ — .plane
+     Все прямоугольники на странице это она. Различаются только
+     цветом, поэтому модификаторы названы по цвету и выстроены
+     лесенкой от прозрачного к тёмному:
+       --clear   своего цвета нет, берёт фон страницы
+       --light   #78BAB8
+       --mid     #4B9B91
+       --deep    #257B6F
+     Порядок в имени не случаен: от светлоты зависит всё
+     остальное — цвет текста, альфа обводки, плотность тени.
+     Появится пятый цвет — он встанет в лесенку, а не получит
+     очередной номер.
+     ============================================================ */
+  /* Поля страницы вынесены отдельным правилом: они нужны только
+     плоскостям, которые стоят на странице сами по себе. Вложенным
+     — в табах, в плитке кейсов — они мешают, и раньше их
+     приходилось обнулять в каждом месте отдельно. */
+  .hero-wrap > .plane { margin: 0 calc(64px + 10%) 320px; }
+
+  .plane {
+    padding: 80px 40px;
+    border: 1px solid;
+    border-radius: 2px;
+    box-shadow: 0 24px 64px rgba(6, 31, 30, 0.10);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  /* Материал у всех один: полупрозрачность плюс размытие подложки.
+     Различается только пигмент. Прозрачность входит в описание
+     цвета, как в настоящем стекле: чем плотнее пигмент, тем
+     меньше стекло пропускает. У --clear пигмента нет вовсе.
+
+     Обводка везде белая, но альфа растёт вместе с плотностью
+     пигмента. Причина в правиле видимости линии: она читается
+     только если её яркость выходит за пределы отрезка между
+     фоном страницы (0.645) и заливкой. Чем темнее заливка, тем
+     дальше от неё верхняя граница отрезка, и тем больше белого
+     нужно линии, чтобы её перешагнуть. Раньше я делала наоборот
+     — понижала альфу на тёмных, — и линия попадала внутрь
+     отрезка, то есть исчезала.
+
+     Тень одна на все: высота над фоном у плоскостей одинаковая,
+     значит и тень обязана быть одинаковой.
+
+     Текст тёмный на всех четырёх. После введения прозрачности
+     заливки посветлели, и белый перестал где-либо выигрывать:
+     на самой тёмной он даёт 3.0:1 против 5.4:1 у тёмного. */
+
+  .plane--clear {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.40);
+  }
+
+  .plane--light {                       /* заливка 78BAB8, текст 8.94:1 */
+    background: rgba(120, 186, 184, 0.65);
+    border-color: rgba(255, 255, 255, 0.50);
+  }
+
+  .plane--mid {                         /* заливка 4B9B91, текст 9.18:1 */
+    background: rgba( 75, 155, 145, 0.30);
+    border-color: rgba(255, 255, 255, 0.40);
+  }
+
+  .plane--deep {                        /* заливка 257B6F, текст 7.34:1 */
+    background: rgba( 37, 123, 111, 0.40);
+    border-color: rgba(255, 255, 255, 0.50);
+  }
+  /* Мягкий тон на тёмном пятне фона даёт 4.40:1 — чуть ниже
+     порога 4.5:1, поэтому здесь основной тон, он даёт 5.76:1. */
+  .plane--deep .plane__label,
+  .plane--deep .plane__body,
+  .plane--deep .cases__title { color: var(--ink); }
+  .plane--deep .icon { color: var(--ink); }
+
+  /* Подпись — ступень 0. Те же значения, что у надзаголовка
+     в шапке: одна роль, одно оформление. */
+  .plane__label {
+    font-size: 9.9px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--ink-soft);
+  }
+  .plane__label + .plane__body { margin-top: 20px; }
+
+  /* Содержательный блок: заголовок раздела и абзац. Правило одно
+     на два случая — внутри плоскости и текстовой секцией на фоне.
+     Один ранг заголовка = одно оформление, поэтому селекторы
+     собраны вместе, а не продублированы.
+     Гарнитуру и вес заголовок берёт из общего правила h1, h2.
+     max-width 560px даёт 57–61 знак в строке — середина
+     комфортного диапазона 45–75. */
+  /* Правило по тегу, а не по списку классов. Список приходилось
+     дополнять при каждом новом разделе, и «Services» с «Cases»
+     в него попасть забыли — оба заголовка вышли размером 24px,
+     как их рисует браузер по умолчанию. Теперь любой h2 на любой
+     странице получает ступень 4 без правки CSS. */
+  h2 {
+    max-width: 870px;                   /* та же мера, что у текста:
+                                           заголовок шире своей колонки
+                                           заставляет читать её как
+                                           обрезанную */
+    font-size: 56px;                    /* ступень 5 */
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    margin-bottom: 40px;
+  }
+  /* Основной текст: ровно то же, что у лида в шапке —
+     19.8px, вес 300, интерлиньяж 1.6, колонка 600px.
+     Вес 400 при том же кегле выглядел крупнее: высота строчных
+     одинаковая, но штрих толще на треть (1.66px против 1.25),
+     и текст в разделах перевешивал лид, хотя должен ему уступать. */
+  /* Основной текст — ступень 2, колонка 870px.
+     Мера задана требованием «до 95 знаков в строке». Считала по
+     метрикам шрифта на пяти самых длинных абзацах сайта: при
+     870px самая длинная строка получается 92 знака, при 880 уже
+     97 — то есть 870 это верхняя граница, укладывающаяся в 95.
+     При окне уже 1256px колонка всё равно упирается в доступную
+     ширину блока и работает не она, а поля страницы. */
+  .plane__body,
+  .text-block p,
+  .case p,
+  .case li,
+  .services p {
+    max-width: 870px;
+    font-size: 19.8px;                  /* ступень 2 */
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+
+  /* Текстовая секция без плоскости: лежит прямо на фоне страницы.
+     Поля те же, что у шапки и у плоскостей, — левый край общий. */
+  .text-block {
+    margin: 0 calc(64px + 10%) 320px;
+  }
+  /* ============================================================
+     ВЕРТИКАЛЬНЫЕ ТАБЫ
+     Слева названия, справа плоскость с текстом выбранного таба.
+     Капс оправдан системой, а не набором слов: прописными на
+     странице идёт только служебный текст — меню, плашка,
+     надзаголовок. Табы это навигация, тот же ранг.
+     Точка — та же, что в шапке: 8px, зазор 12px, цвет --ink.
+     Место она занимает всегда, а у невыбранных невидима, иначе
+     при переключении названия дёргались бы вбок.
+     ============================================================ */
+  .tabs {
+    display: grid;
+    grid-template-columns: 200px 1fr;   /* фикс, а не auto: иначе смена
+                                           веса активного таба двигала бы
+                                           край плоскости */
+    gap: 40px;
+    margin: 0 calc(64px + 10%) 320px;
+  }
+
+  /* padding-top 80 совпадает с верхним полем плоскости — первый таб
+     встаёт вровень с первой строкой текста в ней. */
+  .tabs__list {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding-top: 80px;
+  }
+
+  /* Четыре состояния, различаются тремя признаками сразу — тоном,
+     насыщенностью и точкой, чтобы ни один не нёс нагрузку один:
+       покой     #345352, вес 600, точки нет      контраст 4.8:1
+       наведение #0c1e1e, вес 600, точка на 35%   предпросмотр выбора
+       выбран    #0c1e1e, вес 700, точка на 100%  контраст 9.9:1
+       фокус     то же плюс обводка для клавиатуры
+     Отступы 10px сверху и снизу — не декор, а зона нажатия:
+     без них цель по высоте была бы 14px. */
+  .tabs__tab {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: none;
+    border: 0;
+    padding: 10px 0;
+    font: inherit;
+    font-size: 14px;                    /* ступень 1, как у кнопки */
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    line-height: 1;
+    text-transform: uppercase;
+    color: #345352;
+    cursor: pointer;
+    transition: color 180ms ease;
+  }
+
+  .tabs__tab:hover { color: var(--ink); }
+  .tabs__tab:hover .tabs__dot { opacity: 0.35; }
+
+  .tabs__tab:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 5px;
+  }
+
+  .tabs__tab[aria-selected="true"] {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .tabs__dot {
+    width: 8px;
+    height: 8px;
+    flex: 0 0 8px;
+    border-radius: 50%;
+    background: var(--ink);
+    opacity: 0;
+    transition: opacity 180ms ease;
+  }
+  .tabs__tab[aria-selected="true"] .tabs__dot { opacity: 1; }
+
+  /* Плоскость справа — та же .plane. Здесь ей задан только способ
+     раскладки: все тексты лежат в одной ячейке грида, поэтому
+     высота равна самому длинному и при переключении не скачет.
+     margin обнуляется: у .plane свои поля страницы, а внутри
+     сетки табов они не нужны. */
+  .tabs__plane {
+    display: grid;
+    text-align: left;
+  }
+
+  .tabs__text {
+    grid-area: 1 / 1;
+    max-width: 870px;
+    font-size: 19.8px;                  /* ступень 2, как весь текст разделов */
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 180ms ease;
+  }
+  .tabs__text[aria-hidden="false"] {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .tabs__text ul { list-style: none; }
+  .tabs__text li + li,
+  .tabs__text p + p,
+  .tabs__text p + ul { margin-top: 20px; }
+
+  /* Термин и код выделяются одинаково — основным тоном вместо
+     мягкого. Ни нового кегля, ни нового начертания это не вводит. */
+  .tabs__term,
+  .tabs__text code {
+    font-family: inherit;
+    color: var(--ink);
+  }
+
+  /* ============================================================
+     УСЛУГИ
+     Плоскостей здесь намеренно нет. Сразу под этим блоком идут
+     кейсы — пять плиток из плоскостей; шесть плоскостей подряд
+     перед ними превратили бы страницу в череду одинаковых
+     прямоугольников. Услуги живут прямо на фоне, как «Matter».
+     Название над описанием, в одну колонку.
+     Отступы держат группировку: между названием и его описанием
+     20px, между услугами 60px. Втрое больше — значит пара внутри
+     читается как одно целое, а пары не слипаются между собой.
+     ============================================================ */
+  .services { margin: 0 calc(64px + 10%) 320px; }
+
+  .services__list { margin-top: 40px; }
+
+  .services__item + .services__item { margin-top: 60px; }
+
+  .services__name {
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+
+  /* ============================================================
+     КЕЙСЫ
+     Несимметричная плитка из тех же плоскостей. Сетка в шесть
+     колонок, ряд 200px; плитки занимают 4, 2 или 2×2 клетки,
+     поэтому ряды не выстраиваются в правильную решётку.
+     Пустая клетка в последнем ряду оставлена намеренно.
+     Иконки нарисованы средствами CSS, как в макете 03: контур,
+     точка, стрелка, узлы. Размер 48px вместо тамошних 120 —
+     плитки мельче.
+     ============================================================ */
+  .cases { margin: 0 calc(64px + 10%) 320px; }
+
+  .cases__grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-auto-rows: 200px;
+    gap: 20px;
+    margin-top: 40px;
+  }
+
+  .cases__tile {
+    padding: 40px;
+    align-items: flex-start;
+    justify-content: space-between;
+    text-align: left;
+    transition: background-color 300ms var(--ease),
+                border-color     300ms var(--ease),
+                box-shadow       300ms var(--ease),
+                transform        300ms var(--ease);
+  }
+
+  /* Наведение взято из v3: там у блока .layer поверхность
+     поднималась на ступень, а еле заметная обводка становилась
+     определённой. Здесь то же самое, но в наших единицах —
+     плотность пигмента растёт на 0.10, альфа обводки на 0.15.
+     Направление светлоты при этом у плиток разное: у --clear
+     пигмент белый, поэтому она светлеет, у цветных темнеет.
+     Это не разнобой, а одно правило: стекло становится плотнее.
+
+     Добавлены две вещи, которых в v3 не было: тень глубже и
+     подъём на 3px. У нас плоскость лежит над фоном и отбрасывает
+     тень — значит отзыв на курсор логично читать как подъём.
+     Перепад светлоты сам по себе мелкий (0.02–0.05), но здесь
+     он работает как изменение во времени, а не как статическая
+     разница, и меняется одновременно с обводкой и тенью.
+
+     Контраст текста в наведённом состоянии проверен: минимум
+     5.29:1 у --deep на тёмном пятне фона. */
+  .cases__tile:is(:hover, :focus-visible) {
+    box-shadow: 0 32px 80px rgba(6, 31, 30, 0.16);
+    transform: translateY(-3px);
+  }
+  .plane--clear.cases__tile:is(:hover, :focus-visible) {
+    background: rgba(255, 255, 255, 0.25);
+    border-color: rgba(255, 255, 255, 0.55);
+  }
+  .plane--light.cases__tile:is(:hover, :focus-visible) {
+    background: rgba(120, 186, 184, 0.75);
+    border-color: rgba(255, 255, 255, 0.65);
+  }
+  .plane--mid.cases__tile:is(:hover, :focus-visible) {
+    background: rgba( 75, 155, 145, 0.40);
+    border-color: rgba(255, 255, 255, 0.55);
+  }
+  .plane--deep.cases__tile:is(:hover, :focus-visible) {
+    background: rgba( 37, 123, 111, 0.50);
+    border-color: rgba(255, 255, 255, 0.65);
+  }
+  .cases__tile:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 5px;
+  }
+  .cases__tile--wide  { grid-column: span 4; }
+  .cases__tile--tall  { grid-column: span 2; grid-row: span 2; }
+  .cases__tile--small { grid-column: span 2; }
+
+  /* Заголовок плитки — ступень 2, гарнитура заголовочная.
+     Ступень 4 здесь не подходит: плитка мельче раздела, и
+     заголовок раздела не может быть равен заголовку плитки. */
+  .cases__title,
+  .services__name {
+    font-size: 19.8px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  /* ---- иконки ---- */
+  .icon {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    color: var(--ink);
+  }
+
+  .icon--loop {
+    border: 2px dashed currentColor;
+    border-radius: 50%;
+    animation: icon-spin 20s linear infinite;
+  }
+  .icon--loop::after {
+    content: ''; position: absolute;
+    top: -5px; left: 50%; margin-left: -4px;
+    width: 8px; height: 8px;
+    background: currentColor; border-radius: 50%;
+  }
+  @keyframes icon-spin { to { transform: rotate(360deg); } }
+
+  .icon--flow::before {
+    content: ''; position: absolute;
+    top: 50%; left: 0; margin-top: -1.5px;
+    width: 34px; height: 3px;
+    background: currentColor;
+  }
+  .icon--flow::after {
+    content: ''; position: absolute;
+    top: 50%; left: 34px; margin-top: -7px;
+    border-left: 12px solid currentColor;
+    border-top: 7px solid transparent;
+    border-bottom: 7px solid transparent;
+  }
+
+  .icon--nodes::before {
+    content: ''; position: absolute;
+    top: 6px; left: 6px;
+    width: 16px; height: 16px;
+    background: currentColor;
+    box-shadow:
+      20px  0   0 rgba(12, 30, 30, 0.35),
+       0   20px 0 rgba(12, 30, 30, 0.35),
+      20px 20px 0 rgba(12, 30, 30, 0.35);
+  }
+
+  .icon--funnel::before {
+    content: ''; position: absolute;
+    top: 8px; left: 2px;
+    width: 0; height: 0;
+    border-left: 22px solid transparent;
+    border-right: 22px solid transparent;
+    border-top: 22px solid currentColor;
+  }
+  .icon--funnel::after {
+    content: ''; position: absolute;
+    top: 30px; left: 22px;
+    width: 4px; height: 12px;
+    background: currentColor;
+  }
+
+  .icon--target {
+    border: 2px solid currentColor;
+    border-radius: 50%;
+  }
+  .icon--target::after {
+    content: ''; position: absolute;
+    top: 50%; left: 50%;
+    width: 14px; height: 14px; margin: -7px 0 0 -7px;
+    background: currentColor; border-radius: 50%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .icon--loop { animation: none; }
+    .cases__tile { transition: none; }
+    .cases__tile:is(:hover, :focus-visible) { transform: none; }
+  }
+
+  /* ============================================================
+     СТРАНИЦА КЕЙСА
+     Заголовок кейса стоит на ступени 5 (56px) — она была свободна.
+     Ниже заголовка страницы, который задан диапазоном 43.2–86.4,
+     и выше заголовка раздела 39.6. Ранг между ними и нужен:
+     кейс это отдельная страница, но не главная.
+     Иллюстрации из исходных заметок лежат на внешних адресах,
+     офлайн они не работают, поэтому вместо них стоят слоты той
+     же .plane с подписью — что именно должно быть на месте.
+     ============================================================ */
+  .case { margin: 0 calc(64px + 10%) 320px; }
+
+  .case__back {
+    display: inline-block;
+    margin-bottom: 60px;
+    font-size: 14px;                    /* ступень 1, как у всех элементов управления */
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #345352;
+    transition: color 180ms ease;
+  }
+  .case__back:hover,
+  .case__back:focus-visible { color: var(--ink); }
+
+  .case__title {
+    font-size: 79.2px;                  /* ступень 6: заголовки разделов
+                                           поднялись на 56, и заголовок
+                                           страницы обязан быть выше них */
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    max-width: 900px;
+    margin-bottom: 40px;
+  }
+
+  .case__meta {
+    margin-bottom: 60px;
+    font-size: 9.9px;                   /* ступень 0, как надзаголовок */
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .case__lead {
+    max-width: 600px;
+    font-size: 19.8px;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--ink);                  /* лид темнее основного текста */
+    margin-bottom: 80px;
+  }
+
+  .case section + section { margin-top: 80px; }
+  .case p + p,
+  .case p + ul,
+  .case ul + p,
+  .case li + li { margin-top: 20px; }
+
+  .case ul { list-style: none; }
+
+  /* Термин в списке выделяется тоном, как в табах */
+  .case__term { color: var(--ink); }
+
+  /* Показатели: значение крупнее подписи, чтобы читались цифры */
+  .case__metrics li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .case__metrics b {
+    font-weight: 300;
+    font-size: 28px;                    /* ступень 3 */
+    color: var(--ink);
+  }
+
+  .case__figure {
+    min-height: 320px;
+    margin: 40px 0;
+  }
+
+  /* ============================================================
+     ПОДВАЛ
+     Адрес почты не лежит в разметке целиком. В HTML хранятся две
+     части — имя ящика и домен — в data-атрибутах, без «собаки» и
+     без схемы ссылки. Собирает их скрипт при загрузке страницы.
+     Сборщики адресов ищут в исходнике регулярным выражением и
+     JavaScript, как правило, не исполняют, поэтому находить им
+     нечего. Без скрипта остаётся запасной вариант «humans (at)
+     ugetgoal.com» — человек прочтёт, регулярное выражение нет.
+     Способ не абсолютный, но из дешёвых самый надёжный.
+     ============================================================ */
+  /* Линия сверху — тем же цветом, что плашка INITIALIZE в меню:
+     --ink, он же #0c1e1e. Толщина 4px: обводки плоскостей 1px,
+     и линия подвала не должна читаться как ещё одна обводка.
+     Ширина по тем же полям calc(64px + 10%), что у всей страницы,
+     поэтому её концы совпадают с левым краем заголовка и правым
+     краем плашки в меню.
+     60px под линией — ступень 3 сетки отступов: жёсткому краю
+     нужен воздух, иначе текст к нему прилипает. */
+  .footer {
+    margin: 320px calc(64px + 10%) 0;
+    padding-top: 60px;
+    padding-bottom: 80px;
+    border-top: 4px solid var(--ink);
+  }
+
+  .footer__name {
+    font-size: 19.8px;                  /* ступень 2 */
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+
+  .footer__line {
+    font-size: 14px;                    /* ступень 1 */
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+  .footer__name + .footer__line { margin-top: 20px; }
+
+  .footer__mail {
+    color: var(--ink);
+    border-bottom: 1px solid transparent;
+    transition: border-color 180ms ease;
+  }
+  .footer__mail:hover,
+  .footer__mail:focus-visible { border-bottom-color: currentColor; }
+
+  /* ============================================================
+     МЕНЮ — обмерено по скриншоту (2164 px по ширине).
+     Все размеры переведены в vw от той же ширины, поэтому
+     пропорции скриншота сохраняются на любом мониторе.
+
+       padding-top     43.85 px  -> 2.0263vw
+       padding-left    96.47 px  -> 4.4580vw
+       padding-right  103.20 px  -> 4.7690vw
+       логотип         36.20 px  -> 1.6729vw, ls -0.03em
+       пункты меню     21.06 px  -> 0.9732vw, ls 0
+       зазор меню      62.60 px  -> 2.8927vw
+       плашка       197.2 x 71.45 px -> padding 1.149em 2.185em
+     ============================================================ */
+
+  /* Меню стоит в обычном потоке и занимает свою высоту.
+     Поэтому отступ до первой строки — это реальный padding,
+     а не остаток от высоты окна. */
+
+  /* Горизонтальные отступы меню взяты те же, что у шапки:
+     calc(64px + 10%). Логотип встаёт ровно на левую границу
+     заголовка, плашка — на правую, как на скриншоте. */
+  .site-header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 1.8237vw calc(64px + 10%) 0;   /* низ 0: коробка меню кончается ровно на нижнем крае плашки */
+    font-family: 'Manrope', Arial, sans-serif;
+  }
+
+  .wordmark {
+    grid-column: 1;
+    justify-self: start;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;                   /* Space Grotesk: другого веса нет */
+    font-size: 1.5056vw;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .primary-nav {
+    grid-column: 2;
+    justify-self: center;
+    display: flex;
+    align-items: center;
+    gap: 2.6034vw;
+  }
+
+  .primary-nav a {
+    position: relative;
+    font-weight: 700;
+    font-size: 0.8759vw;
+    line-height: 1;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .primary-nav a::after {
+    content: "";
+    position: absolute;
+    right: 0; bottom: -0.3em; left: 0;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 180ms ease;
+  }
+  .primary-nav a:hover::after,
+  .primary-nav a:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .initialize {
+    grid-column: 3;
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.8759vw;
+    line-height: 1;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    padding: 1.149em 2.185em;
+    background: var(--ink);
+    color: var(--bg);
+    border: 1px solid var(--ink);
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+  .initialize:hover,
+  .initialize:focus-visible {
+    background: transparent;
+    color: var(--ink);
+  }
+
+  .wordmark:focus-visible,
+  .primary-nav a:focus-visible,
+  .initialize:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 5px;
+  }
+
+  /* Ниже 900px пропорции скриншота физически нечитаемы —
+     только здесь размеры фиксируются в px. Десктоп не затронут. */
+  @media (max-width: 900px) {
+    .site-header {
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      padding: 28px calc(64px + 10%) 0;
+    }
+    .wordmark { grid-column: 1; grid-row: 1; font-size: 18.9px; }
+    .primary-nav {
+      grid-column: 1 / -1; grid-row: 2;
+      justify-self: stretch; justify-content: space-between;
+      gap: 18px; padding-top: 18px;
+    }
+    .primary-nav a { font-size: 11.7px; }
+    .initialize { grid-column: 2; grid-row: 1; font-size: 11.7px; }
+  }

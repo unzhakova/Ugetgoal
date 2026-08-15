@@ -1,210 +1,151 @@
-import { motion } from "framer-motion";
-import { Briefcase, FileText, Lightbulb, Target, Palette } from "lucide-react";
+import { Link } from "wouter";
+import Approach from "@/components/site/Approach";
+
+type Service = { name: string; text: string };
+
+const SERVICES: Service[] = [
+  {
+    name: "Marketing Architecture & Strategy",
+    text: "We design marketing as a system — aligning positioning, channels, customer journeys, processes, and resources around a clear business objective.",
+  },
+  {
+    name: "Brand Positioning",
+    text: "We define how your brand should be understood, what it should stand for, and how to communicate its value clearly in the market.",
+  },
+  {
+    name: "Growth & Acquisition",
+    text: "We build acquisition strategies, funnels, experiments, and channel systems designed to create sustainable, measurable growth.",
+  },
+  {
+    name: "Content Marketing",
+    text: "We develop content strategies and systems that connect business goals with useful, relevant communication across the right channels.",
+  },
+  {
+    name: "Websites",
+    text: "We create marketing websites and landing pages built around clear positioning, strong messaging, user experience, and conversion.",
+  },
+  {
+    name: "AI Marketing Automation",
+    text: "We design AI-powered workflows and automations that improve marketing research, content production, lead handling, reporting, and day-to-day operations.",
+  },
+];
+
+type Tile = { href: string; plane: string; size: string; icon: string; title: string };
+
+const CASES: Tile[] = [
+  {
+    href: "/cases/audience",
+    plane: "plane--clear",
+    size: "cases__tile--wide",
+    icon: "icon--target",
+    title: "Cutting off the non-target audience",
+  },
+  {
+    href: "/cases/saas",
+    plane: "plane--mid",
+    size: "cases__tile--tall",
+    icon: "icon--loop",
+    title: "SaaS profitability forecast",
+  },
+  {
+    href: "/cases/cpl",
+    plane: "plane--light",
+    size: "cases__tile--small",
+    icon: "icon--funnel",
+    title: "$13 → $6 per lead",
+  },
+  {
+    href: "/cases/hypotheses",
+    plane: "plane--deep",
+    size: "cases__tile--small",
+    icon: "icon--nodes",
+    title: "Ad hypothesis system",
+  },
+  {
+    href: "/cases/narrative",
+    plane: "plane--clear",
+    size: "cases__tile--wide",
+    icon: "icon--flow",
+    title: "Revenue per customer ×2.3",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="min-h-[100dvh] w-full selection:bg-[#3e9592] selection:text-[#f3f8f7]" data-testid="page-home">
-      
-      {/* HERO SECTION */}
-      <section className="px-6 py-24 md:py-32 max-w-5xl mx-auto flex flex-col items-center text-center">
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="inline-flex items-center justify-center rounded-full border border-[rgba(207,234,230,0.14)] bg-[#1f5f5e] px-4 py-1.5 mb-8"
-          data-testid="hero-badge"
-        >
-          <span className="text-xs font-medium tracking-wide text-[#cceae6] uppercase">
-            AI-native · Cross-cultural · Founder-led methodology
-          </span>
-        </motion.div>
-
-        <motion.h1 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-3xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-[#f3f8f7] leading-tight md:leading-tight mb-8"
-          data-testid="hero-headline"
-        >
-          Marketing is simultaneously a system, an information flow, a meaning-making process, and a human interaction with all the emotions and moods that come with it. I apply cross-disciplinary fundamental knowledge to marketing challenges, and I have proof it works better than common practice.
-        </motion.h1>
-
-        <motion.h2
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="text-xl md:text-2xl text-[#a8dbd5] font-medium"
-          data-testid="hero-subheadline"
-        >
-          Think First. Execute Only What Makes Sense.
-        </motion.h2>
-      </section>
-
-      {/* CULTURE STRIP */}
-      <section className="border-y border-[rgba(207,234,230,0.14)] py-12 bg-[#1f5f5e]/50">
-        <div className="max-w-6xl mx-auto px-6 flex flex-col items-center">
-          <p className="text-xs font-semibold tracking-widest text-[#7fc6bf] uppercase mb-8" data-testid="culture-label">
-            ROOTED IN MULTIPLE CULTURES
-          </p>
-          <div className="flex flex-wrap justify-center items-center gap-x-8 gap-y-4 md:gap-x-16 text-[#cceae6] text-lg md:text-xl font-medium" data-testid="culture-list">
-            <span>USA</span>
-            <span className="w-1 h-1 rounded-full bg-[#3e9592]"></span>
-            <span>Thailand</span>
-            <span className="w-1 h-1 rounded-full bg-[#3e9592]"></span>
-            <span>Israel</span>
-            <span className="w-1 h-1 rounded-full bg-[#3e9592]"></span>
-            <span>Brazil</span>
-            <span className="w-1 h-1 rounded-full bg-[#3e9592]"></span>
-            <span>Turkey</span>
-            <span className="w-1 h-1 rounded-full bg-[#3e9592]"></span>
-            <span>Eastern Europe</span>
+    <div className="hero-wrap">
+      <main>
+        <section className="hero-block">
+          <div className="badge-system">
+            <div className="pulse"></div>
+            <span className="label">Marketing as a system</span>
           </div>
-        </div>
+          {/* Неразрывные пробелы те же, что в макете: от них зависят
+              переносы в заголовке. */}
+          <h1 className="hero-title">
+            {"Performance is a\u00A0property of\u00A0the\u00A0whole system."}
+          </h1>
+          <p className="hero-subtitle">
+            We design and change the conditions under which the desired behavior of the system
+            becomes possible. We apply cross-disciplinary fundamental knowledge to marketing
+            challenges.
+          </p>
+          <div>
+            <a href="#cases" className="btn-systemic">
+              View Cases
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <div className="plane plane--clear">
+        <h2 className="plane__title">System</h2>
+        <p className="plane__body">
+          Marketing is simultaneously a system, an information flow, a meaning-making process, and
+          a human interaction with all the emotions and moods that come with it. No single lens can
+          explain all of it, so the way we analyze a marketing problem depends on the nature of the
+          problem itself. What appears to be the issue is often only where it becomes visible;
+          before deciding what to change, we look for the conditions that are producing it.
+        </p>
+      </div>
+
+      <section className="text-block">
+        <h2>Matter</h2>
+        <p>
+          Behind every visible marketing outcome is a field of forces and relationships that
+          usually remains unseen. We give those forces form — turning marketing from an abstraction
+          into something tangible enough to see, trace, and work with.
+        </p>
       </section>
 
-      {/* THREE-CARD SECTION */}
-      <section className="py-24 max-w-6xl mx-auto px-6">
-        <div className="mb-16 md:mb-24 text-center max-w-4xl mx-auto">
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-3xl md:text-4xl font-semibold text-[#f3f8f7] leading-tight mb-6"
-            data-testid="cards-headline"
-          >
-            Marketing has been theorized for decades. The useful theories are not in marketing textbooks.
-          </motion.h2>
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-lg text-[#a8dbd5] leading-relaxed"
-            data-testid="cards-subheadline"
-          >
-            The main thing that we do differently is thinking. We challenge norms, we question common practices, we put ourselves in the customer's shoes and consider non-obvious options. We don't afraid of doing things that nobody's doing. And we have proofs that it brings results.
-          </motion.p>
-        </div>
+      <Approach />
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {[
-            {
-              title: "Brand & Positioning",
-              description: "Narrative, identity and messaging systems, built with customer research at scale.",
-              icon: Target
-            },
-            {
-              title: "Growth Performance",
-              description: "Paid media, SEO and conversion tuned by deep analysis — not guesswork.",
-              icon: Lightbulb
-            },
-            {
-              title: "Creative Studio",
-              description: "Generative design at campaign velocity — video, static, motion and copy.",
-              icon: Palette
-            }
-          ].map((card, i) => (
-            <motion.div
-              key={card.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className="bg-[#1f5f5e] border border-[rgba(207,234,230,0.14)] rounded-xl p-8 hover:bg-[#134847] transition-colors duration-300"
-              data-testid={`service-card-${i}`}
-            >
-              <div className="w-12 h-12 rounded-lg bg-[#3e9592]/20 border border-[rgba(207,234,230,0.14)] flex items-center justify-center text-[#cceae6] mb-6">
-                <card.icon size={24} strokeWidth={1.5} />
-              </div>
-              <h3 className="text-xl font-semibold text-[#f3f8f7] mb-3">{card.title}</h3>
-              <p className="text-[#7fc6bf] leading-relaxed">{card.description}</p>
-            </motion.div>
+      <section className="services">
+        <h2>Services</h2>
+        <div className="services__list">
+          {SERVICES.map((service) => (
+            <div className="services__item" key={service.name}>
+              <h3 className="display services__name">{service.name}</h3>
+              <p>{service.text}</p>
+            </div>
           ))}
         </div>
       </section>
 
-      {/* WHO IT'S FOR SECTION */}
-      <section className="py-24 md:py-32 bg-[#134847]">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <motion.blockquote 
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            className="text-2xl md:text-4xl font-medium text-[#cceae6] leading-relaxed md:leading-relaxed"
-            data-testid="who-its-for-quote"
-          >
-            "If you feel like you don't belong anywhere, you are my client! If big marketing agencies are too expensive or too massive (and slow) for you. If independent freelancers are too hard to handle or hard to trust for you. If you stuck in-between — drop a message and just say hi!"
-          </motion.blockquote>
-        </div>
-      </section>
-
-      {/* SERVICES SECTION */}
-      <section className="py-24 max-w-4xl mx-auto px-6">
-        <motion.h2 
-          initial={{ opacity: 0, x: -20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          className="text-3xl md:text-4xl font-semibold text-[#f3f8f7] mb-12"
-          data-testid="services-headline"
-        >
-          How can I help?
-        </motion.h2>
-
-        <div className="space-y-4" data-testid="services-list">
-          {[
-            {
-              title: "Landing page copy based on The Hero's Journey: increase revenue and customers' attitude",
-              links: ["case", "whitepaper"]
-            },
-            {
-              title: "Hiring process to reduce interviews amount to a single one, from which you'll hire",
-              links: ["case", "whitepaper"]
-            },
-            {
-              title: "Advertising strategy",
-              links: ["case"]
-            },
-            {
-              title: "Marketing strategy",
-              links: []
-            },
-            {
-              title: "Just to help to solve any other problem or make any other decision in marketing",
-              links: []
-            }
-          ].map((service, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              className="group flex flex-col md:flex-row md:items-center justify-between p-6 rounded-xl border border-[rgba(207,234,230,0.14)] bg-[#1f5f5e] hover:bg-[#134847] transition-all"
+      <section className="cases" id="cases">
+        <h2>Cases</h2>
+        <div className="cases__grid">
+          {CASES.map((tile) => (
+            <Link
+              key={tile.href}
+              className={`plane ${tile.plane} cases__tile ${tile.size}`}
+              href={tile.href}
             >
-              <div className="flex items-start gap-4">
-                <span className="text-[#3e9592] font-mono text-sm mt-1 shrink-0">0{index + 1}</span>
-                <h4 className="text-lg text-[#f3f8f7] leading-snug">{service.title}</h4>
-              </div>
-              
-              {service.links.length > 0 && (
-                <div className="mt-4 md:mt-0 md:ml-6 flex items-center gap-3 shrink-0 pl-8 md:pl-0">
-                  {service.links.map(link => (
-                    <span 
-                      key={link}
-                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#134847] text-[#a8dbd5] border border-[rgba(207,234,230,0.14)] group-hover:border-[#3e9592]/50 transition-colors cursor-default"
-                      data-testid={`service-link-${index}-${link}`}
-                    >
-                      {link === 'case' ? <Briefcase size={12} /> : <FileText size={12} />}
-                      {link}
-                    </span>
-                  ))}
-                </div>
-              )}
-            </motion.div>
+              <span className={`icon ${tile.icon}`}></span>
+              <h3 className="display cases__title">{tile.title}</h3>
+            </Link>
           ))}
         </div>
       </section>
-
     </div>
   );
 }
