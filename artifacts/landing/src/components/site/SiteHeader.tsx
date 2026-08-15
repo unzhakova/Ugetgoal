@@ -16,8 +16,10 @@ export default function SiteHeader() {
             <AnchorLink anchor="foundation">Foundation</AnchorLink>
             <AnchorLink anchor="cases">Cases</AnchorLink>
           </nav>
-          <AnchorLink className="initialize" anchor="initialize">
-            Initialize
+          {/* Класс `initialize` остался от макета — на нём держится оформление
+              кнопки. Надпись и цель другие. */}
+          <AnchorLink className="initialize" anchor="cases">
+            View Cases
           </AnchorLink>
         </header>
       </div>
