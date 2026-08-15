@@ -1,4 +1,7 @@
 import CaseLayout, { CaseFigure } from "@/components/site/CaseLayout";
+import conversionMetrics from "@assets/cases/saas/conversion-metrics.png";
+import funnelStages from "@assets/cases/saas/funnel-stages.png";
+import scenarioForecast from "@assets/cases/saas/scenario-forecast.png";
 
 export default function Saas() {
   return (
@@ -33,9 +36,21 @@ export default function Saas() {
         </p>
       </section>
 
-      <CaseFigure label="[ Conversion metrics and cost analysis ]" />
-      <CaseFigure label="[ Funnel stages and improvement opportunities ]" />
-      <CaseFigure label="[ Scenario-based forecasting for customer acquisition ]" />
+      <CaseFigure
+        src={conversionMetrics}
+        alt="Table of funnel metrics with industry benchmarks and sources: conversion from reach to install, cost per impression, cost per install, day 30 retention, customer acquisition cost."
+        label="Conversion Metrics and Cost Analysis"
+      />
+      <CaseFigure
+        src={funnelStages}
+        alt="Table of funnel stages — awareness, acquisition, interest, retention, monetization — with target action, average conversion rate and whether improvement is possible."
+        label="Funnel Stages and Improvement Opportunities"
+      />
+      <CaseFigure
+        src={scenarioForecast}
+        alt="Table comparing three scenarios — most pessimistic, most optimistic and target — with conversion, cost, users needed and money needed for 1,000 paying users."
+        label="Scenario-Based Forecasting for Customer Acquisition"
+      />
 
       <section>
         <h2>Outcome</h2>

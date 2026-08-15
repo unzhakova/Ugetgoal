@@ -1,4 +1,8 @@
 import CaseLayout, { CaseFigure } from "@/components/site/CaseLayout";
+import costPerLeadBefore from "@assets/cases/cpl/cost-per-lead-before.png";
+import costPerLeadAfter from "@assets/cases/cpl/cost-per-lead-after.png";
+import ctrBefore from "@assets/cases/cpl/ctr-before.png";
+import ctrAfter from "@assets/cases/cpl/ctr-after.png";
 
 export default function Cpl() {
   return (
@@ -43,8 +47,28 @@ export default function Cpl() {
         </ul>
       </section>
 
-      <CaseFigure label="[ Initial results — cost per lead $13.23 ]" />
-      <CaseFigure label="[ After optimization — cost per lead $6.82 ]" />
+      {/* Порядок и подписи — из источника: четыре скриншота подряд, сначала
+          стоимость лида до и после, затем CTR до и после. */}
+      <CaseFigure
+        src={costPerLeadBefore}
+        alt="Ads manager, breakdown by country, December 2024: the United States row shows $13.23 cost per lead form submission."
+        label="Initial results — cost per lead in US $13.23"
+      />
+      <CaseFigure
+        src={costPerLeadAfter}
+        alt="Ads manager, breakdown by country, January–February 2025: the United States row shows $6.82 cost per quote request."
+        label="Results after optimization — cost per lead in US $6.82"
+      />
+      <CaseFigure
+        src={ctrBefore}
+        alt="Ads manager, single ad row: CTR 3.01%, CPC $1.79, CPM $53.95."
+        label="Initial results — CTR 3.01%"
+      />
+      <CaseFigure
+        src={ctrAfter}
+        alt="Ads manager, single ad row: CTR 4.15%, CPC $0.97, CPM $40.23."
+        label="Results after optimization — CTR 4.15%"
+      />
     </CaseLayout>
   );
 }

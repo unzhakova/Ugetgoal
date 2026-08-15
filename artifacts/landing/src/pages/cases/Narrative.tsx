@@ -1,4 +1,6 @@
 import CaseLayout, { CaseFigure } from "@/components/site/CaseLayout";
+import taskAndResults from "@assets/cases/narrative/task-and-results.jpg";
+import beforeAfter from "@assets/cases/narrative/website-narrative-before-after.png";
 
 export default function Narrative() {
   return (
@@ -7,6 +9,12 @@ export default function Narrative() {
       meta="Positioning · website narrative · Israel"
       lead="Refining the positioning and website content of a custom kitchen manufacturer to increase the average transaction value and overall revenue."
     >
+      {/* В источнике эта картинка открывает материал, до текста задачи. */}
+      <CaseFigure
+        src={taskAndResults}
+        alt="Task and results summary: refine the website content to increase the average transaction value and overall revenue; ×2.3 monthly average revenue, ×1.6 average revenue per user, 8% less lost leads."
+      />
+
       <section>
         <h2>Solution</h2>
         <p>
@@ -71,7 +79,11 @@ export default function Narrative() {
         </ul>
       </section>
 
-      <CaseFigure label="[ Website structure along the Hero’s Journey ]" />
+      {/* В источнике — после результатов, перед примечанием. */}
+      <CaseFigure
+        src={beforeAfter}
+        alt="Website narrative, before and after: the old site listed services, reasons to choose the company, philosophy, pricing and team; the new one runs rapport, promise, founders, FAQ, testimonials, vision and a call to action."
+      />
 
       <section>
         <h2>Note</h2>

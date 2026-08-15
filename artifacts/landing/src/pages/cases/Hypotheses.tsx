@@ -1,4 +1,5 @@
 import CaseLayout, { CaseFigure } from "@/components/site/CaseLayout";
+import hypothesisTree from "@assets/cases/hypotheses/hypothesis-tree.png";
 
 export default function Hypotheses() {
   return (
@@ -71,6 +72,9 @@ export default function Hypotheses() {
             <b>$11.49</b> CPM — benchmark $12.78–$14.06
           </li>
           <li>
+            <b>$0.20</b> cost per landing page view
+          </li>
+          <li>
             <b>96.9%</b> landing page view rate — benchmark 90%+
           </li>
         </ul>
@@ -80,7 +84,11 @@ export default function Hypotheses() {
         </p>
       </section>
 
-      <CaseFigure label="[ Hypothesis tree and test results ]" />
+      {/* В источнике одна картинка, в самом конце, без подписи. */}
+      <CaseFigure
+        src={hypothesisTree}
+        alt="The hypothesis tree as a table: each row is an audience segment, value proposition category, hook angle, narrative framing, trigger words and product."
+      />
     </CaseLayout>
   );
 }

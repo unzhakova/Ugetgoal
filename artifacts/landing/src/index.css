@@ -996,3 +996,87 @@
   .case__figure-caption {
     margin-top: 20px;
   }
+
+  /* ============================================================
+     УВЕЛИЧЕНИЕ КАРТИНКИ ПО КЛИКУ
+     На странице картинка вписана в плашку. По клику открывается
+     поверх всего в НАСТОЯЩЕМ размере: широкие таблицы иначе не
+     прочитать. Не влезает — наложение прокручивается. Больше
+     оригинала не растягивается никогда.
+     Наложение рисуется порталом в body: `backdrop-filter` на
+     плашках делает их точкой отсчёта для `fixed`, и внутри
+     плашки наложение прижалось бы к ней, а не к экрану.
+     ============================================================ */
+  .case__figure-zoom {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    cursor: zoom-in;
+  }
+
+  .case__figure-zoom:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 4px;
+  }
+
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    background: rgba(12, 30, 30, 0.92);
+    cursor: zoom-out;
+  }
+
+  .lightbox__scroll {
+    max-width: 100%;
+    max-height: 100%;
+    overflow: auto;
+    display: flex;
+  }
+
+  /* Центрирование через `margin: auto` на самой картинке, а не через
+     `justify-content` на обёртке: при прокрутке flex-центрирование срезает
+     верх и левый край, до них не домотать. */
+  .lightbox__image {
+    display: block;
+    margin: auto;
+    max-width: none;
+    height: auto;
+    cursor: default;
+    border-radius: 2px;
+  }
+
+  .lightbox__close {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid rgba(179, 218, 213, 0.4);
+    border-radius: 2px;
+    background: rgba(12, 30, 30, 0.6);
+    color: #fff;
+    font-family: 'Manrope', sans-serif;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .lightbox__close:hover,
+  .lightbox__close:focus-visible {
+    border-color: var(--bg);
+    outline: none;
+  }

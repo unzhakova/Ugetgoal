@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import AnchorLink from "@/components/site/anchor-nav";
+import ImageZoom from "@/components/site/ImageZoom";
 
 /** Общая обвязка страницы кейса: обёртка, ссылка назад, заголовок, подзаголовок
  *  и лид. Дальше идёт содержание конкретного кейса.
@@ -49,7 +50,7 @@ export function CaseFigure({ src, alt, label }: FigureProps) {
 
   return (
     <figure className="plane plane--clear case__figure">
-      <img src={src} alt={alt} />
+      <ImageZoom src={src} alt={alt} />
       {label ? (
         <figcaption className="plane__label case__figure-caption">{label}</figcaption>
       ) : null}
