@@ -30,11 +30,23 @@ export default function CaseLayout({ title, meta, lead, children }: Props) {
   );
 }
 
-/** Плашка-заглушка под иллюстрацию — в макете такие же. */
-export function CaseFigure({ label }: { label: string }) {
+/** Плашка под иллюстрацию. Без `src` остаётся заглушка с подписью — в макете
+ *  такие же стоят там, где картинки ещё не готовы.
+ *
+ *  Картинка показывается целиком: ширина ограничена плашкой, высота считается
+ *  по пропорции, обрезки нет. Больше своего размера не растягивается — иначе
+ *  таблицы замылились бы. */
+export function CaseFigure({ src, alt, label }: { src?: string; alt?: string; label: string }) {
   return (
-    <div className="plane plane--clear case__figure">
-      <div className="plane__label">{label}</div>
-    </div>
+    <figure className="plane plane--clear case__figure">
+      {src ? (
+        <>
+          <img src={src} alt={alt ?? label} />
+          <figcaption className="plane__label case__figure-caption">{label}</figcaption>
+        </>
+      ) : (
+        <div className="plane__label">{label}</div>
+      )}
+    </figure>
   );
 }

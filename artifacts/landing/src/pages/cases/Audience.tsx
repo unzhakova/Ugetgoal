@@ -1,4 +1,7 @@
 import CaseLayout, { CaseFigure } from "@/components/site/CaseLayout";
+import marketersPerCompany from "@assets/cases/audience/marketers-per-company.png";
+import revenuePerEmployee from "@assets/cases/audience/revenue-per-employee.png";
+import segmentation from "@assets/cases/audience/segmentation-sales-navigator.jpg";
 
 export default function Audience() {
   return (
@@ -93,8 +96,21 @@ export default function Audience() {
         </ul>
       </section>
 
-      <CaseFigure label="[ Sales Navigator: company-stage filters ]" />
-      <CaseFigure label="[ Resulting segmentation ]" />
+      <CaseFigure
+        src={marketersPerCompany}
+        alt="Table: number of marketers and director-level marketers per company, by company headcount band."
+        label="Marketing staff per company, by headcount"
+      />
+      <CaseFigure
+        src={revenuePerEmployee}
+        alt="Table: revenue per employee across revenue and headcount bands, with the rejected combinations crossed out."
+        label="Revenue per employee, by revenue and headcount"
+      />
+      <CaseFigure
+        src={segmentation}
+        alt="Target audience segmentation based on Sales Navigator information: a revenue by headcount matrix marking low annual revenue, low headcount and low revenue per employee."
+        label="Resulting segmentation in Sales Navigator"
+      />
 
       <section>
         <h2>Limits</h2>
