@@ -36,17 +36,23 @@ export default function CaseLayout({ title, meta, lead, children }: Props) {
  *  Картинка показывается целиком: ширина ограничена плашкой, высота считается
  *  по пропорции, обрезки нет. Больше своего размера не растягивается — иначе
  *  таблицы замылились бы. */
-export function CaseFigure({ src, alt, label }: { src?: string; alt?: string; label: string }) {
+type FigureProps = { src?: string; alt?: string; label?: string };
+
+export function CaseFigure({ src, alt, label }: FigureProps) {
+  if (!src) {
+    return (
+      <div className="plane plane--clear case__figure">
+        <div className="plane__label">{label}</div>
+      </div>
+    );
+  }
+
   return (
     <figure className="plane plane--clear case__figure">
-      {src ? (
-        <>
-          <img src={src} alt={alt ?? label} />
-          <figcaption className="plane__label case__figure-caption">{label}</figcaption>
-        </>
-      ) : (
-        <div className="plane__label">{label}</div>
-      )}
+      <img src={src} alt={alt} />
+      {label ? (
+        <figcaption className="plane__label case__figure-caption">{label}</figcaption>
+      ) : null}
     </figure>
   );
 }

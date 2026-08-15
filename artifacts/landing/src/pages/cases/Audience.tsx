@@ -10,6 +10,13 @@ export default function Audience() {
       meta="Segmentation · multi-criteria decision-making · B2B"
       lead="Targeting too broad an audience can lead to negative feedback and frustration, even to the conclusion that the product is bad and needed by nobody. This could be true — or the product may simply have been offered to the wrong people."
     >
+      {/* В источнике эта картинка открывает материал, до вводного абзаца.
+          В конце на неё только ссылка словами. */}
+      <CaseFigure
+        src={segmentation}
+        alt="Target audience segmentation based on Sales Navigator information: a revenue by headcount matrix marking low annual revenue, low headcount and low revenue per employee."
+      />
+
       <section>
         <h2>The task</h2>
         <p>
@@ -67,6 +74,16 @@ export default function Audience() {
             at the “Success” stage. In Sales Navigator that maps to annual revenue above $2.5M,
             headcount above 50, and headcount growth of 5–15% a year.
           </li>
+        </ul>
+
+        {/* В источнике стоит здесь — под абзацем про численность и «меньше
+            одного маркетолога на компанию». */}
+        <CaseFigure
+          src={marketersPerCompany}
+          alt="Table: number of marketers and director-level marketers per company, by company headcount band."
+        />
+
+        <ul>
           <li>
             <span className="case__term">Need in marketing, not sales.</span> The proportion of
             marketing staff in the overall headcount: 10% and more is high, below 5% shows that
@@ -78,6 +95,15 @@ export default function Audience() {
             revenue per employee: a low figure may indicate operational inefficiency or a
             labour-intensive model.
           </li>
+        </ul>
+
+        {/* В источнике — сразу за критерием про эффективность. */}
+        <CaseFigure
+          src={revenuePerEmployee}
+          alt="Table: revenue per employee across revenue and headcount bands, with the rejected combinations crossed out."
+        />
+
+        <ul>
           <li>
             <span className="case__term">High risk tolerance.</span> Depends on personal
             characteristics and on the amount of available resources: the more resources to cover a
@@ -95,22 +121,6 @@ export default function Audience() {
           </li>
         </ul>
       </section>
-
-      <CaseFigure
-        src={marketersPerCompany}
-        alt="Table: number of marketers and director-level marketers per company, by company headcount band."
-        label="Marketing staff per company, by headcount"
-      />
-      <CaseFigure
-        src={revenuePerEmployee}
-        alt="Table: revenue per employee across revenue and headcount bands, with the rejected combinations crossed out."
-        label="Revenue per employee, by revenue and headcount"
-      />
-      <CaseFigure
-        src={segmentation}
-        alt="Target audience segmentation based on Sales Navigator information: a revenue by headcount matrix marking low annual revenue, low headcount and low revenue per employee."
-        label="Resulting segmentation in Sales Navigator"
-      />
 
       <section>
         <h2>Limits</h2>
