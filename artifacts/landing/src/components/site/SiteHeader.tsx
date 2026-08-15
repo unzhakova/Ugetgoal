@@ -1,9 +1,8 @@
 import { Link } from "wouter";
 import AnchorLink from "@/components/site/anchor-nav";
 
-/** Пункты меню ведут на якоря, которых на странице пока нет — так же, как в
- *  макете. Переход идёт роутером: страница не перезагружается, а прокрутка
- *  уходит наверх, потому что искать нечего. */
+/** Пункты меню ведут на блоки главной. С главной — прокрутка на месте, со
+ *  страницы кейса — переход роутером и прокрутка к блоку, без перезагрузки. */
 export default function SiteHeader() {
   return (
     <div className="header-wrap">
@@ -13,9 +12,9 @@ export default function SiteHeader() {
             u.get(goal)
           </Link>
           <nav className="primary-nav" aria-label="Primary navigation">
-            <AnchorLink anchor="architecture">Architecture</AnchorLink>
-            <AnchorLink anchor="systems">Systems</AnchorLink>
-            <AnchorLink anchor="performance">Performance</AnchorLink>
+            <AnchorLink anchor="system">System</AnchorLink>
+            <AnchorLink anchor="foundation">Foundation</AnchorLink>
+            <AnchorLink anchor="cases">Cases</AnchorLink>
           </nav>
           <AnchorLink className="initialize" anchor="initialize">
             Initialize

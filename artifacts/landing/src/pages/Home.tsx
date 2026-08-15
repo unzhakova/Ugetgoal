@@ -97,7 +97,7 @@ export default function Home() {
         </section>
       </main>
 
-      <div className="plane plane--clear">
+      <div className="plane plane--clear" id="system">
         <h2 className="plane__title">System</h2>
         <p className="plane__body">
           Marketing is simultaneously a system, an information flow, a meaning-making process, and
@@ -117,7 +117,7 @@ export default function Home() {
         </p>
       </section>
 
-      <Approach />
+      <Approach id="foundation" />
 
       <section className="services">
         <h2>Services</h2>

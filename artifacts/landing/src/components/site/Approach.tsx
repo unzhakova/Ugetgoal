@@ -79,7 +79,7 @@ const PANES: Pane[] = [
   },
 ];
 
-export default function Approach() {
+export default function Approach({ id }: { id?: string }) {
   const [selected, setSelected] = useState(0);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -93,7 +93,7 @@ export default function Approach() {
   }
 
   return (
-    <section className="tabs">
+    <section className="tabs" id={id}>
       <div
         className="tabs__list"
         role="tablist"

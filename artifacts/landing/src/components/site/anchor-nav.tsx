@@ -32,6 +32,15 @@ export default function AnchorLink({ anchor, className, children }: Props) {
     if (event.defaultPrevented || event.button !== 0) return;
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
+
+    // Блок уже на этой странице — просто прокручиваем к нему. Через роутер
+    // тут не выйдет: адрес не меняется, значит и прокрутка не сработает.
+    const here = document.getElementById(anchor);
+    if (here) {
+      here.scrollIntoView();
+      return;
+    }
+
     pending = anchor;
     setLocation("/");
   }
