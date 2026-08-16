@@ -79,8 +79,8 @@ export default function Home() {
             <div className="pulse"></div>
             <span className="label">Marketing as a system</span>
           </div>
-          {/* Неразрывные пробелы те же, что в макете: от них зависят
-              переносы в заголовке. */}
+          {/* The non-breaking spaces are deliberate: the line breaks in the
+              heading depend on them. */}
           <h1 className="hero-title">
             {"Performance is a\u00A0property of\u00A0the\u00A0whole system."}
           </h1>

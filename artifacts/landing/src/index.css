@@ -1,4 +1,4 @@
-/* INTER 300/400/600/700 — вшит в файл (base64), сеть не нужна */
+/* INTER 300/400/600/700 — embedded in the file (base64), no network needed */
   @font-face {
     font-family: 'Inter'; font-style: normal; font-weight: 300; font-display: swap;
     src: url('./fonts/inter-300-normal.woff2') format('woff2');
@@ -16,42 +16,32 @@
     src: url('./fonts/inter-700-normal.woff2') format('woff2');
   }
 
-  /* MANROPE 400/700 — только для меню, вшит в файл (base64) */
+  /* MANROPE 400/700 — menu only, embedded in the file (base64) */
   @font-face {
     font-family: 'Manrope'; font-style: normal; font-weight: 400; font-display: swap;
     src: url('./fonts/manrope-latin-400-normal.woff2') format('woff2');
     unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+2013-2014,U+2018-2019,U+201C-201D,U+2026,U+2212;
   }
   @font-face {
-    font-family: 'Manrope'; font-style: normal; font-weight: 400; font-display: swap;
-    src: url('./fonts/manrope-cyrillic-400-normal.woff2') format('woff2');
-    unicode-range: U+0301,U+0400-045F,U+0490-0491,U+2116;
-  }
-  @font-face {
     font-family: 'Manrope'; font-style: normal; font-weight: 700; font-display: swap;
     src: url('./fonts/manrope-latin-700-normal.woff2') format('woff2');
     unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+2013-2014,U+2018-2019,U+201C-201D,U+2026,U+2212;
   }
-  @font-face {
-    font-family: 'Manrope'; font-style: normal; font-weight: 700; font-display: swap;
-    src: url('./fonts/manrope-cyrillic-700-normal.woff2') format('woff2');
-    unicode-range: U+0301,U+0400-045F,U+0490-0491,U+2116;
-  }
 
 
-  /* SPACE GROTESK 500 — вшит в файл (base64) */
+  /* SPACE GROTESK 500 — embedded in the file (base64) */
   @font-face {
     font-family: 'Space Grotesk'; font-style: normal; font-weight: 500; font-display: swap;
     src: url('./fonts/space-grotesk-latin-500-normal.woff2') format('woff2');
   }
 
   /* ============================================================
-     ПАЛИТРА — снята пипеткой со скриншота
+     PALETTE — picked with an eyedropper off the screenshot
      ============================================================ */
   :root {
-    --bg:        #b3dad5;  /* фон скриншота, rgb(179,218,213) */
-    --ink:       #0c1e1e;  /* логотип, заголовок, плашка, rgb(12,30,30) */
-    --ink-soft:  #183534;  /* пункты меню и подзаголовок, rgb(24,53,52) */
+    --bg:        #b3dad5;  /* screenshot background, rgb(179,218,213) */
+    --ink:       #0c1e1e;  /* wordmark, heading, panel, rgb(12,30,30) */
+    --ink-soft:  #183534;  /* menu items and subtitle, rgb(24,53,52) */
 
     --ease: cubic-bezier(0.25, 1, 0.5, 1);
   }
@@ -60,66 +50,68 @@
 
   body {
     color: var(--ink);
-    font-family: 'Inter', sans-serif;   /* v3, стр. 30 */
-    line-height: 1.4;                   /* v3, стр. 31 */
+    font-family: 'Inter', sans-serif;
+    line-height: 1.4;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
 
   /* ============================================================
-     СЕТКА ОТСТУПОВ
-     Выведена из шапки: там стоят 40, 60 и 80 — это 2, 3 и 4
-     единицы по 20px. Единица 20, ступени кратны ей:
+     SPACING GRID
+     Derived from the header: it uses 40, 60 and 80 — that is 2, 3
+     and 4 units of 20px. The unit is 20, the steps are multiples:
 
-       10   внутри элемента управления (зона нажатия таба)
-       20   между тесно связанными строками
-       40   между элементами внутри блока
-       60   перед завершающим элементом блока
-       80   внутренние поля блока
-      140   меню → первая строка шапки
-      320   между блоками
+       10   inside a control (the tab's hit area)
+       20   between tightly related lines
+       40   between elements inside a block
+       60   before the closing element of a block
+       80   inner padding of a block
+      140   menu → first line of the header
+      320   between blocks
 
-     Зазор 12px между точкой и надписью на сетку не ложится.
-     Это одобренное значение из шапки, и оно повторено у табов —
-     единственное исключение, сознательное.
+     The 12px gap between the dot and the label does not fit the
+     grid. It is an approved value from the header, and it is
+     repeated on the tabs — the single, deliberate exception.
      ============================================================ */
 
   /* ============================================================
-     ШКАЛА КЕГЛЕЙ
-     Выведена из одобренных значений шапки, а не назначена.
-     Опорные точки: надзаголовок 9.9 и описание 19.8. Между ними
-     ровно вдвое, значит шаг шкалы — корень из двух, 1.414:
+     TYPE SCALE
+     Derived from the approved header values, not assigned.
+     Anchor points: the eyebrow at 9.9 and the description at 19.8.
+     They differ by exactly a factor of two, so the ratio of the
+     scale is the square root of two, 1.414:
 
-       ступень 0   9.9    подписи, надзаголовки
-       ступень 1   14.0   кнопки, табы — всё, на что нажимают
-       ступень 2   19.8   основной текст
-       ступень 3   28.0   свободна
-       ступень 4   39.6   заголовки разделов, h2
-       ступень 5   56.0   свободна
-       ступень 6   79.2   свободна
+       step 0   9.9    captions, eyebrows
+       step 1   14.0   buttons, tabs — everything you press
+       step 2   19.8   body text
+       step 3   28.0   free
+       step 4   39.6   section headings, h2
+       step 5   56.0   free
+       step 6   79.2   free
 
-     Кнопка шапки стоит на 13.5 вместо 14.0 — расхождение 3.7%,
-     это одобренное значение, его не трогаем.
-     Заголовок h1 задан в vw и ступеням не принадлежит: он не
-     размер, а диапазон 43.2–86.4, перекрывающий ступени 5 и 6.
-     Меню живёт в своей системе — обмер референса в vw.
+     The header button sits at 13.5 instead of 14.0 — a 3.7%
+     deviation; it is an approved value and stays untouched.
+     The h1 is set in vw and does not belong to the scale: it is
+     not a size but a range, 43.2–86.4, spanning steps 5 and 6.
+     The menu lives in its own system — the reference measured
+     in vw.
 
-     Начертания: 300 — весь основной текст, включая лид в шапке;
-     600 — служебные надписи и элементы управления; 500 — Space
-     Grotesk на заголовках. Вес 400 не используется.
+     Weights: 300 for all body text, including the header lead;
+     600 for utility labels and controls; 500 for Space Grotesk
+     on headings. Weight 400 is not used.
      ============================================================ */
 
   /* ============================================================
-     ГАРНИТУРА ЗАГОЛОВКОВ
-     Space Grotesk стоит на первом заголовке блока. Селектора
-     «первый заголовок блока» в CSS нет, поэтому правило опирается
-     на разметку: h1 — заголовок страницы, h2 — заголовок раздела,
-     то есть ровно те теги, которыми блок открывается. Подзаголовки
-     внутри блока (h3 и ниже) остаются на Inter.
-     Класс .display — на случай, когда заголовок блока свёрстан
-     не заголовочным тегом.
-     Вес всегда 500: другого начертания Space Grotesk нет, а
-     синтетический жир браузера выглядит грязно.
+     HEADING TYPEFACE
+     Space Grotesk sits on the first heading of a block. CSS has no
+     "first heading of a block" selector, so the rule leans on the
+     markup: h1 is the page heading, h2 is the section heading —
+     exactly the tags a block opens with. Subheadings inside a
+     block (h3 and below) stay on Inter.
+     The .display class covers the case where a block heading is
+     marked up with something other than a heading tag.
+     The weight is always 500: Space Grotesk has no other cut here,
+     and the browser's synthetic bold looks dirty.
      ============================================================ */
   h1, h2, .display {
     font-family: 'Space Grotesk', sans-serif;
@@ -129,22 +121,24 @@
   a { text-decoration: none; }
 
   /* ============================================================
-     ФОН СТРАНИЦЫ — двенадцать мягких пятен из палитры.
-     По вертикали положение задано В ПИКСЕЛЯХ ОТ ВЕРХА, а не в
-     процентах высоты. Это принципиально: при процентах любая
-     правка внизу страницы сдвигала всю подложку, и фон под
-     шапкой менялся от того, что добавили в подвале. Теперь
-     каждое пятно стоит на своём месте, а удлинение страницы
-     означает только одно — снизу надо дописать ещё пятен.
-     По горизонтали проценты остались: там привязка к ширине
-     окна и есть то, что нужно.
-     Шаг 520px, радиусы 520×380 — соседние пятна перекрываются,
-     ровных участков базового цвета между ними не остаётся.
-     Все пятна подобраны так, чтобы текст держал контраст в
-     любой точке: в самой тёмной #0c1e1e даёт 7.54:1, мягкий
-     #183534 — 5.76:1 при пороге 4.5:1. Поэтому раскладывать
-     тёмные пятна «подальше от текста» больше не нужно.
-     Размах по странице 1.67:1, перепад яркости на 200px 0.131.
+     PAGE BACKGROUND — twelve soft blobs from the palette.
+     Vertically the position is set IN PIXELS FROM THE TOP, not in
+     percentages of the height. This matters: with percentages any
+     edit at the bottom of the page shifted the whole backdrop, and
+     the background under the header changed because of something
+     added in the footer. Now every blob stays where it is, and a
+     longer page means only one thing — more blobs to add at the
+     bottom.
+     Horizontally the percentages stayed: there, being tied to the
+     window width is exactly what is wanted.
+     Step 520px, radii 520×380 — neighbouring blobs overlap, and no
+     flat patches of the base colour are left between them.
+     All blobs are chosen so that text holds its contrast at any
+     point: on the darkest one #0c1e1e gives 7.54:1 and the soft
+     #183534 gives 5.76:1, against a 4.5:1 threshold. So there is
+     no longer any need to lay dark blobs "away from the text".
+     Range across the page 1.67:1, luminance change over 200px
+     0.131.
      ============================================================ */
   .page {
     position: relative;
@@ -168,31 +162,32 @@
 
 
   /* ============================================================
-     ШАПКА САЙТА — построчно перенесена из ugetgoal_concept_v3.html.
-     Значения НЕ ТРОНУТЫ, включая рельсы 80px и padding 80px 10%,
-     то есть отступы от края экрана те же, что в v3.
+     SITE HEADER
+     The margins from the screen edge are load-bearing: the heading,
+     the planes and the footer rule all align to them.
      ============================================================ */
 
-  /* Грида нет. Осталась одна центрирующая обёртка: ширина 1600px
-     из v3 сохранена, потому что от неё зависят отступы. */
+  /* There is no grid. One centring wrapper is left: the 1600px
+     width is kept, because the margins are derived from it. */
   .hero-wrap {
     max-width: 1600px;
     margin: 0 auto;
   }
 
-  /* Отступ по горизонтали пересчитан так, чтобы текст стоял ровно
-     там же, где стоял при гриде 80px | 1fr | 80px:
-       было  80px + 10% от (C - 160)  =  64px + 10% от C
-     где C — ширина обёртки. Отсюда calc(64px + 10%). */
-  /* Ни min-height, ни центрирования: положение первой строки
-     не должно зависеть от высоты окна.
-     Верхний отступ 140px — седьмая ступень сетки отступов.
-     Был clamp(64px, 11.4vw, 182px), то есть считался от ширины
-     окна: единственная вертикальная величина на странице,
-     которая зависела от горизонтали. При твоём окне это давало
-     141px, разница с новым значением — один пиксель.
-     Минус 3.33px — на столько верх прописных надзаголовка ниже
-     верха строки при кегле 9.9px. */
+  /* The horizontal padding is recomputed so that the text sits in
+     exactly the same place as it did with the 80px | 1fr | 80px
+     grid:
+       it was  80px + 10% of (C - 160)  =  64px + 10% of C
+     where C is the width of the wrapper. Hence calc(64px + 10%). */
+  /* Neither min-height nor centring: the position of the first
+     line must not depend on the window height.
+     The 140px top padding is the seventh step of the spacing grid.
+     It used to be clamp(64px, 11.4vw, 182px), that is, computed
+     from the window width: the only vertical value on the page
+     that depended on the horizontal one. On the reference window
+     that produced 141px, one pixel away from the new value.
+     The minus 3.33px is how far the cap height of the eyebrow sits
+     below the top of the line at a 9.9px size. */
   .hero-block {
     display: flex;
     flex-direction: column;
@@ -200,18 +195,18 @@
     position: relative;
   }
 
-  .badge-system {                       /* v3, стр. 119–124 */
+  .badge-system {
     display: inline-flex;
     align-items: center;
     gap: 12px;
     margin-bottom: 40px;
   }
-  .badge-system .pulse {                /* v3, стр. 125–130 */
+  .badge-system .pulse {
     width: 8px; height: 8px;
     background: var(--ink);
     border-radius: 50%;
   }
-  .badge-system .label {                /* v3, стр. 131–137 */
+  .badge-system .label {
     font-size: 9.9px;
     text-transform: uppercase;
     letter-spacing: 0.2em;
@@ -219,20 +214,20 @@
     font-weight: 600;
   }
 
-  .hero-title {                         /* v3, стр. 139–146 */
+  .hero-title {
     font-size: clamp(43.2px, 5.4vw, 86.4px);
-    font-weight: 500;                   /* Space Grotesk: другого веса нет */
+    font-weight: 500;                   /* Space Grotesk: no other weight */
     letter-spacing: -0.03em;
     line-height: 1.05;
     margin-bottom: 40px;
     max-width: 1000px;
   }
-  .hero-title strong {                  /* v3, стр. 147–150 */
+  .hero-title strong {
     font-weight: 700;
     color: var(--ink);
   }
 
-  .hero-subtitle {                      /* v3, стр. 152–159; max-width изменён */
+  .hero-subtitle {
     font-size: 19.8px;
     color: var(--ink-soft);
     max-width: 600px;
@@ -241,7 +236,7 @@
     margin-bottom: 60px;
   }
 
-  .btn-systemic {                       /* v3, стр. 161–175 */
+  .btn-systemic {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -256,44 +251,46 @@
     transition: all 0.3s var(--ease);
     border: 1px solid var(--ink);
   }
-  .btn-systemic:hover {                 /* v3, стр. 176–181 */
+  .btn-systemic:hover {
     background: transparent;
     color: var(--ink);
   }
 
   /* ============================================================
-     ПЛОСКОСТИ. Значения заливки, обводки и тени изначально
-     взяты из ugetgoal_editorial_glass.html, стр. 107–136.
-     Горизонтальные поля — та же формула, что у шапки, чтобы
-     края совпали с заголовком и с плашкой INITIALIZE.
+     PLANES.
+     The horizontal margins use the same formula as the header, so
+     that the edges line up with the heading and with the
+     INITIALIZE panel.
      ============================================================ */
-  /* Между блоками 320px. У шапки снизу свои 80px, поэтому первой
-     плоскости добавлены ещё 240 — иначе зазор под шапкой был бы
-     меньше, чем между всеми остальными блоками.
-     Селектор с .hero-wrap не для красоты: правило .hero-wrap > .plane
-     ниже задаёт margin сокращённой записью, а значит и margin-top: 0.
-     У него два класса, у прежнего main + .plane — класс и тег, то есть
-     вес ниже, и обнуление побеждало. Отступ не работал вовсе. */
+  /* Blocks are 320px apart. The header has its own 80px at the
+     bottom, so the first plane gets another 240 — otherwise the
+     gap under the header would be smaller than the gap between all
+     the other blocks.
+     The .hero-wrap in the selector is not decoration: the
+     .hero-wrap > .plane rule below sets margin in shorthand, which
+     also means margin-top: 0. That rule has two classes, while the
+     former main + .plane had a class and a tag — lower specificity,
+     so the reset won and the spacing did not work at all. */
   .hero-wrap > main + .plane { margin-top: 240px; }
 
   /* ============================================================
-     ПЛОСКОСТЬ — .plane
-     Все прямоугольники на странице это она. Различаются только
-     цветом, поэтому модификаторы названы по цвету и выстроены
-     лесенкой от прозрачного к тёмному:
-       --clear   своего цвета нет, берёт фон страницы
+     THE PLANE — .plane
+     Every rectangle on the page is one. They differ only in
+     colour, so the modifiers are named after the colour and lined
+     up as a ladder from transparent to dark:
+       --clear   no colour of its own, takes the page background
        --light   #78BAB8
        --mid     #4B9B91
        --deep    #257B6F
-     Порядок в имени не случаен: от светлоты зависит всё
-     остальное — цвет текста, альфа обводки, плотность тени.
-     Появится пятый цвет — он встанет в лесенку, а не получит
-     очередной номер.
+     The order in the names is not arbitrary: everything else
+     follows from the lightness — text colour, border alpha, shadow
+     density. If a fifth colour appears, it takes its place in the
+     ladder rather than getting the next number.
      ============================================================ */
-  /* Поля страницы вынесены отдельным правилом: они нужны только
-     плоскостям, которые стоят на странице сами по себе. Вложенным
-     — в табах, в плитке кейсов — они мешают, и раньше их
-     приходилось обнулять в каждом месте отдельно. */
+  /* The page margins live in a separate rule: only planes standing
+     on the page by themselves need them. For nested ones — in the
+     tabs, in the case tiles — they get in the way, and they used to
+     have to be reset in every single place. */
   .hero-wrap > .plane { margin: 0 calc(64px + 10%) 320px; }
 
   .plane {
@@ -310,55 +307,59 @@
     text-align: center;
   }
 
-  /* Материал у всех один: полупрозрачность плюс размытие подложки.
-     Различается только пигмент. Прозрачность входит в описание
-     цвета, как в настоящем стекле: чем плотнее пигмент, тем
-     меньше стекло пропускает. У --clear пигмента нет вовсе.
+  /* The material is the same for all of them: translucency plus a
+     blur of what lies behind. Only the pigment differs. The
+     transparency is part of the colour's description, as in real
+     glass: the denser the pigment, the less the glass lets
+     through. --clear has no pigment at all.
 
-     Обводка везде белая, но альфа растёт вместе с плотностью
-     пигмента. Причина в правиле видимости линии: она читается
-     только если её яркость выходит за пределы отрезка между
-     фоном страницы (0.645) и заливкой. Чем темнее заливка, тем
-     дальше от неё верхняя граница отрезка, и тем больше белого
-     нужно линии, чтобы её перешагнуть. Раньше я делала наоборот
-     — понижала альфу на тёмных, — и линия попадала внутрь
-     отрезка, то есть исчезала.
+     The border is white everywhere, but its alpha rises together
+     with the density of the pigment. The reason is the rule of
+     line visibility: a line reads only if its luminance falls
+     outside the interval between the page background (0.645) and
+     the fill. The darker the fill, the further the upper bound of
+     that interval sits from it, and the more white the line needs
+     in order to step over it. The earlier approach was the
+     opposite — lowering the alpha on the dark planes — and the
+     line landed inside the interval, that is, disappeared.
 
-     Тень одна на все: высота над фоном у плоскостей одинаковая,
-     значит и тень обязана быть одинаковой.
+     One shadow for all: the planes sit at the same height above
+     the background, so the shadow has to be the same too.
 
-     Текст тёмный на всех четырёх. После введения прозрачности
-     заливки посветлели, и белый перестал где-либо выигрывать:
-     на самой тёмной он даёт 3.0:1 против 5.4:1 у тёмного. */
+     The text is dark on all four. Once transparency was
+     introduced the fills got lighter, and white stopped winning
+     anywhere: on the darkest one it gives 3.0:1 against 5.4:1 for
+     the dark text. */
 
   .plane--clear {
     background: rgba(255, 255, 255, 0.15);
     border-color: rgba(255, 255, 255, 0.40);
   }
 
-  .plane--light {                       /* заливка 78BAB8, текст 8.94:1 */
+  .plane--light {                       /* fill 78BAB8, text 8.94:1 */
     background: rgba(120, 186, 184, 0.65);
     border-color: rgba(255, 255, 255, 0.50);
   }
 
-  .plane--mid {                         /* заливка 4B9B91, текст 9.18:1 */
+  .plane--mid {                         /* fill 4B9B91, text 9.18:1 */
     background: rgba( 75, 155, 145, 0.30);
     border-color: rgba(255, 255, 255, 0.40);
   }
 
-  .plane--deep {                        /* заливка 257B6F, текст 7.34:1 */
+  .plane--deep {                        /* fill 257B6F, text 7.34:1 */
     background: rgba( 37, 123, 111, 0.40);
     border-color: rgba(255, 255, 255, 0.50);
   }
-  /* Мягкий тон на тёмном пятне фона даёт 4.40:1 — чуть ниже
-     порога 4.5:1, поэтому здесь основной тон, он даёт 5.76:1. */
+  /* The soft tone over a dark background blob gives 4.40:1 — just
+     under the 4.5:1 threshold, so the main tone is used here; it
+     gives 5.76:1. */
   .plane--deep .plane__label,
   .plane--deep .plane__body,
   .plane--deep .cases__title { color: var(--ink); }
   .plane--deep .icon { color: var(--ink); }
 
-  /* Подпись — ступень 0. Те же значения, что у надзаголовка
-     в шапке: одна роль, одно оформление. */
+  /* Caption — step 0. The same values as the eyebrow in the
+     header: one role, one treatment. */
   .plane__label {
     font-size: 9.9px;
     font-weight: 600;
@@ -368,79 +369,87 @@
   }
   .plane__label + .plane__body { margin-top: 20px; }
 
-  /* Содержательный блок: заголовок раздела и абзац. Правило одно
-     на два случая — внутри плоскости и текстовой секцией на фоне.
-     Один ранг заголовка = одно оформление, поэтому селекторы
-     собраны вместе, а не продублированы.
-     Гарнитуру и вес заголовок берёт из общего правила h1, h2.
-     max-width 560px даёт 57–61 знак в строке — середина
-     комфортного диапазона 45–75. */
-  /* Правило по тегу, а не по списку классов. Список приходилось
-     дополнять при каждом новом разделе, и «Services» с «Cases»
-     в него попасть забыли — оба заголовка вышли размером 24px,
-     как их рисует браузер по умолчанию. Теперь любой h2 на любой
-     странице получает ступень 4 без правки CSS. */
+  /* Content block: section heading plus paragraph. One rule for
+     two cases — inside a plane, and as a text section on the
+     background. One heading rank = one treatment, so the selectors
+     are grouped rather than duplicated.
+     The heading takes its typeface and weight from the shared
+     h1, h2 rule.
+     max-width 560px gives 57–61 characters per line — the middle
+     of the comfortable 45–75 range. */
+  /* The rule keys on the tag, not on a list of classes. The list
+     had to be extended for every new section, and "Services" and
+     "Cases" were left out of it — both headings came out at 24px,
+     the browser default. Now any h2 on any page gets step 4
+     without a CSS edit. */
   h2 {
-    max-width: 870px;                   /* та же мера, что у текста:
-                                           заголовок шире своей колонки
-                                           заставляет читать её как
-                                           обрезанную */
-    font-size: 56px;                    /* ступень 5 */
+    max-width: 870px;                   /* the same measure as the text:
+                                           a heading wider than its own
+                                           column makes the column read
+                                           as if it were cut off */
+    font-size: 56px;                    /* step 5 */
     line-height: 1.1;
     letter-spacing: -0.025em;
     color: var(--ink);
     margin-bottom: 40px;
   }
-  /* Основной текст: ровно то же, что у лида в шапке —
-     19.8px, вес 300, интерлиньяж 1.6, колонка 600px.
-     Вес 400 при том же кегле выглядел крупнее: высота строчных
-     одинаковая, но штрих толще на треть (1.66px против 1.25),
-     и текст в разделах перевешивал лид, хотя должен ему уступать. */
-  /* Основной текст — ступень 2, колонка 870px.
-     Мера задана требованием «до 95 знаков в строке». Считала по
-     метрикам шрифта на пяти самых длинных абзацах сайта: при
-     870px самая длинная строка получается 92 знака, при 880 уже
-     97 — то есть 870 это верхняя граница, укладывающаяся в 95.
-     При окне уже 1256px колонка всё равно упирается в доступную
-     ширину блока и работает не она, а поля страницы. */
+  /* Body text: exactly the same as the lead in the header —
+     19.8px, weight 300, leading 1.6, a 600px column.
+     Weight 400 at the same size looked larger: the x-height is
+     identical, but the stroke is a third thicker (1.66px against
+     1.25), and the section text outweighed the lead, which it is
+     supposed to sit below. */
+  /* Body text — step 2, an 870px column.
+     The measure comes from the requirement "up to 95 characters
+     per line". It was computed from the font metrics on the five
+     longest paragraphs of the site: at 870px the longest line
+     comes out at 92 characters, at 880 already 97 — so 870 is the
+     upper bound that still fits within 95.
+     On a window narrower than 1256px the column runs into the
+     available width of the block anyway, and what governs is the
+     page margins, not the column. */
   .plane__body,
   .text-block p,
   .case p,
   .case li,
   .services p {
     max-width: 870px;
-    font-size: 19.8px;                  /* ступень 2 */
+    font-size: 19.8px;                  /* step 2 */
     font-weight: 300;
     line-height: 1.6;
     color: var(--ink-soft);
   }
 
-  /* Текстовая секция без плоскости: лежит прямо на фоне страницы.
-     Поля те же, что у шапки и у плоскостей, — левый край общий. */
+  /* A text section without a plane: it sits directly on the page
+     background. The margins are the same as the header's and the
+     planes' — a shared left edge. */
   .text-block {
     margin: 0 calc(64px + 10%) 320px;
   }
   /* ============================================================
-     ВЕРТИКАЛЬНЫЕ ТАБЫ
-     Слева названия, справа плоскость с текстом выбранного таба.
-     Капс оправдан системой, а не набором слов: прописными на
-     странице идёт только служебный текст — меню, плашка,
-     надзаголовок. Табы это навигация, тот же ранг.
-     Точка — та же, что в шапке: 8px, зазор 12px, цвет --ink.
-     Место она занимает всегда, а у невыбранных невидима, иначе
-     при переключении названия дёргались бы вбок.
+     VERTICAL TABS
+     Names on the left, on the right a plane with the text of the
+     selected tab. The caps are justified by the system, not by the
+     particular words: the only text set in capitals on the page is
+     utility text — the menu, the button, the eyebrow. Tabs are
+     navigation, the same rank.
+     The dot is the same as in the header: 8px, 12px gap, colour
+     --ink. It always takes up its space and is merely invisible on
+     the unselected ones; otherwise the names would jump sideways
+     on every switch.
      ============================================================ */
   .tabs {
     display: grid;
-    grid-template-columns: 200px 1fr;   /* фикс, а не auto: иначе смена
-                                           веса активного таба двигала бы
-                                           край плоскости */
+    grid-template-columns: 200px 1fr;   /* fixed, not auto: otherwise the
+                                           weight change on the active tab
+                                           would move the edge of the
+                                           plane */
     gap: 40px;
     margin: 0 calc(64px + 10%) 320px;
   }
 
-  /* padding-top 80 совпадает с верхним полем плоскости — первый таб
-     встаёт вровень с первой строкой текста в ней. */
+  /* padding-top 80 matches the top padding of the plane — the first
+     tab lines up with the first line of text inside it. */
   .tabs__list {
     display: flex;
     flex-direction: column;
@@ -449,14 +458,14 @@
     padding-top: 80px;
   }
 
-  /* Четыре состояния, различаются тремя признаками сразу — тоном,
-     насыщенностью и точкой, чтобы ни один не нёс нагрузку один:
-       покой     #345352, вес 600, точки нет      контраст 4.8:1
-       наведение #0c1e1e, вес 600, точка на 35%   предпросмотр выбора
-       выбран    #0c1e1e, вес 700, точка на 100%  контраст 9.9:1
-       фокус     то же плюс обводка для клавиатуры
-     Отступы 10px сверху и снизу — не декор, а зона нажатия:
-     без них цель по высоте была бы 14px. */
+  /* Four states, told apart by three signals at once — tone,
+     weight and dot — so that none of them carries the load alone:
+       rest      #345352, weight 600, no dot        contrast 4.8:1
+       hover     #0c1e1e, weight 600, dot at 35%    preview of the choice
+       selected  #0c1e1e, weight 700, dot at 100%   contrast 9.9:1
+       focus     the same plus an outline for the keyboard
+     The 10px of padding above and below is not decoration but the
+     hit area: without it the target would be 14px tall. */
   .tabs__tab {
     display: flex;
     align-items: center;
@@ -465,7 +474,7 @@
     border: 0;
     padding: 10px 0;
     font: inherit;
-    font-size: 14px;                    /* ступень 1, как у кнопки */
+    font-size: 14px;                    /* step 1, same as the button */
     font-weight: 600;
     letter-spacing: 0.1em;
     line-height: 1;
@@ -499,11 +508,11 @@
   }
   .tabs__tab[aria-selected="true"] .tabs__dot { opacity: 1; }
 
-  /* Плоскость справа — та же .plane. Здесь ей задан только способ
-     раскладки: все тексты лежат в одной ячейке грида, поэтому
-     высота равна самому длинному и при переключении не скачет.
-     margin обнуляется: у .plane свои поля страницы, а внутри
-     сетки табов они не нужны. */
+  /* The plane on the right is the same .plane. Only its layout is
+     set here: all the texts sit in one grid cell, so the height
+     equals that of the longest one and does not jump on switching.
+     The margin is reset: .plane carries its own page margins, and
+     inside the tabs grid they are not wanted. */
   .tabs__plane {
     display: grid;
     text-align: left;
@@ -512,7 +521,7 @@
   .tabs__text {
     grid-area: 1 / 1;
     max-width: 870px;
-    font-size: 19.8px;                  /* ступень 2, как весь текст разделов */
+    font-size: 19.8px;                  /* step 2, like all section text */
     font-weight: 300;
     line-height: 1.6;
     color: var(--ink-soft);
@@ -530,8 +539,9 @@
   .tabs__text p + p,
   .tabs__text p + ul { margin-top: 20px; }
 
-  /* Термин и код выделяются одинаково — основным тоном вместо
-     мягкого. Ни нового кегля, ни нового начертания это не вводит. */
+  /* A term and a code span are marked the same way — the main tone
+     instead of the soft one. This introduces neither a new size nor
+     a new cut. */
   .tabs__term,
   .tabs__text code {
     font-family: inherit;
@@ -539,15 +549,17 @@
   }
 
   /* ============================================================
-     УСЛУГИ
-     Плоскостей здесь намеренно нет. Сразу под этим блоком идут
-     кейсы — пять плиток из плоскостей; шесть плоскостей подряд
-     перед ними превратили бы страницу в череду одинаковых
-     прямоугольников. Услуги живут прямо на фоне, как «Matter».
-     Название над описанием, в одну колонку.
-     Отступы держат группировку: между названием и его описанием
-     20px, между услугами 60px. Втрое больше — значит пара внутри
-     читается как одно целое, а пары не слипаются между собой.
+     SERVICES
+     There are deliberately no planes here. The cases follow
+     immediately below this block — five tiles made of planes; six
+     planes in a row ahead of them would turn the page into a
+     procession of identical rectangles. Services sit directly on
+     the background, like "Matter". Name above description, in a
+     single column.
+     The spacing holds the grouping: 20px between a name and its
+     description, 60px between services. Three times as much means
+     each pair reads as one whole, and the pairs do not run
+     together.
      ============================================================ */
   .services { margin: 0 calc(64px + 10%) 320px; }
 
@@ -561,14 +573,13 @@
   }
 
   /* ============================================================
-     КЕЙСЫ
-     Несимметричная плитка из тех же плоскостей. Сетка в шесть
-     колонок, ряд 200px; плитки занимают 4, 2 или 2×2 клетки,
-     поэтому ряды не выстраиваются в правильную решётку.
-     Пустая клетка в последнем ряду оставлена намеренно.
-     Иконки нарисованы средствами CSS, как в макете 03: контур,
-     точка, стрелка, узлы. Размер 48px вместо тамошних 120 —
-     плитки мельче.
+     CASES
+     An asymmetric tiling made of the same planes. A six-column
+     grid with 200px rows; tiles occupy 4, 2 or 2×2 cells, so the
+     rows do not line up into a regular lattice.
+     The empty cell in the last row is left there on purpose.
+     The icons are drawn in CSS: outline, dot, arrow, nodes. They
+     are 48px — the tiles are too small for anything larger.
      ============================================================ */
   .cases { margin: 0 calc(64px + 10%) 320px; }
 
@@ -591,23 +602,23 @@
                 transform        300ms var(--ease);
   }
 
-  /* Наведение взято из v3: там у блока .layer поверхность
-     поднималась на ступень, а еле заметная обводка становилась
-     определённой. Здесь то же самое, но в наших единицах —
-     плотность пигмента растёт на 0.10, альфа обводки на 0.15.
-     Направление светлоты при этом у плиток разное: у --clear
-     пигмент белый, поэтому она светлеет, у цветных темнеет.
-     Это не разнобой, а одно правило: стекло становится плотнее.
+  /* On hover the surface rises by one step and the barely visible
+     border becomes definite: the pigment density grows by 0.10 and
+     the border alpha by 0.15.
+     The direction of the lightness change differs between tiles:
+     --clear has a white pigment, so it gets lighter, while the
+     coloured ones get darker. That is not an inconsistency but one
+     rule: the glass becomes denser.
 
-     Добавлены две вещи, которых в v3 не было: тень глубже и
-     подъём на 3px. У нас плоскость лежит над фоном и отбрасывает
-     тень — значит отзыв на курсор логично читать как подъём.
-     Перепад светлоты сам по себе мелкий (0.02–0.05), но здесь
-     он работает как изменение во времени, а не как статическая
-     разница, и меняется одновременно с обводкой и тенью.
+     On top of that, a deeper shadow and a 3px lift. A plane lies
+     above the background and casts a shadow — so it is natural to
+     read the response to the cursor as a lift. The lightness change
+     on its own is small (0.02–0.05), but here it works as a change
+     over time rather than a static difference, and it happens
+     together with the border and the shadow.
 
-     Контраст текста в наведённом состоянии проверен: минимум
-     5.29:1 у --deep на тёмном пятне фона. */
+     Text contrast in the hover state has been checked: the minimum
+     is 5.29:1 on --deep over a dark background blob. */
   .cases__tile:is(:hover, :focus-visible) {
     box-shadow: 0 32px 80px rgba(6, 31, 30, 0.16);
     transform: translateY(-3px);
@@ -636,9 +647,9 @@
   .cases__tile--tall  { grid-column: span 2; grid-row: span 2; }
   .cases__tile--small { grid-column: span 2; }
 
-  /* Заголовок плитки — ступень 2, гарнитура заголовочная.
-     Ступень 4 здесь не подходит: плитка мельче раздела, и
-     заголовок раздела не может быть равен заголовку плитки. */
+  /* Tile heading — step 2, in the heading typeface.
+     Step 4 does not fit here: a tile is smaller than a section, and
+     a section heading cannot be equal to a tile heading. */
   .cases__title,
   .services__name {
     font-size: 19.8px;
@@ -647,7 +658,7 @@
     color: var(--ink);
   }
 
-  /* ---- иконки ---- */
+  /* ---- icons ---- */
   .icon {
     position: relative;
     width: 48px;
@@ -727,21 +738,23 @@
   }
 
   /* ============================================================
-     СТРАНИЦА КЕЙСА
-     Заголовок кейса стоит на ступени 5 (56px) — она была свободна.
-     Ниже заголовка страницы, который задан диапазоном 43.2–86.4,
-     и выше заголовка раздела 39.6. Ранг между ними и нужен:
-     кейс это отдельная страница, но не главная.
-     Иллюстрации из исходных заметок лежат на внешних адресах,
-     офлайн они не работают, поэтому вместо них стоят слоты той
-     же .plane с подписью — что именно должно быть на месте.
+     CASE PAGE
+     The case heading sits on step 5 (56px) — that step was free.
+     Below the page heading, which is set as the 43.2–86.4 range,
+     and above the section heading at 39.6. A rank between the two
+     is exactly what is needed: a case is a page of its own, but not
+     the home page.
+     The illustrations from the source notes live at external
+     addresses and do not work offline, so in their place stand
+     slots built from the same .plane with a caption saying what
+     belongs there.
      ============================================================ */
   .case { margin: 0 calc(64px + 10%) 320px; }
 
   .case__back {
     display: inline-block;
     margin-bottom: 60px;
-    font-size: 14px;                    /* ступень 1, как у всех элементов управления */
+    font-size: 14px;                    /* step 1, like every control */
     font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -752,9 +765,9 @@
   .case__back:focus-visible { color: var(--ink); }
 
   .case__title {
-    font-size: 79.2px;                  /* ступень 6: заголовки разделов
-                                           поднялись на 56, и заголовок
-                                           страницы обязан быть выше них */
+    font-size: 79.2px;                  /* step 6: section headings moved
+                                           up to 56, and the page heading
+                                           has to stand above them */
     line-height: 1.05;
     letter-spacing: -0.03em;
     max-width: 900px;
@@ -763,7 +776,7 @@
 
   .case__meta {
     margin-bottom: 60px;
-    font-size: 9.9px;                   /* ступень 0, как надзаголовок */
+    font-size: 9.9px;                   /* step 0, like the eyebrow */
     font-weight: 600;
     letter-spacing: 0.2em;
     text-transform: uppercase;
@@ -775,7 +788,7 @@
     font-size: 19.8px;
     font-weight: 300;
     line-height: 1.6;
-    color: var(--ink);                  /* лид темнее основного текста */
+    color: var(--ink);                  /* the lead is darker than body text */
     margin-bottom: 80px;
   }
 
@@ -787,10 +800,10 @@
 
   .case ul { list-style: none; }
 
-  /* Термин в списке выделяется тоном, как в табах */
+  /* A term in a list is marked by tone, as in the tabs */
   .case__term { color: var(--ink); }
 
-  /* Показатели: значение крупнее подписи, чтобы читались цифры */
+  /* Metrics: the value is larger than its label, so the figures read */
   .case__metrics li {
     display: flex;
     flex-wrap: wrap;
@@ -799,7 +812,7 @@
   }
   .case__metrics b {
     font-weight: 300;
-    font-size: 28px;                    /* ступень 3 */
+    font-size: 28px;                    /* step 3 */
     color: var(--ink);
   }
 
@@ -809,24 +822,27 @@
   }
 
   /* ============================================================
-     ПОДВАЛ
-     Адрес почты не лежит в разметке целиком. В HTML хранятся две
-     части — имя ящика и домен — в data-атрибутах, без «собаки» и
-     без схемы ссылки. Собирает их скрипт при загрузке страницы.
-     Сборщики адресов ищут в исходнике регулярным выражением и
-     JavaScript, как правило, не исполняют, поэтому находить им
-     нечего. Без скрипта остаётся запасной вариант «humans (at)
-     ugetgoal.com» — человек прочтёт, регулярное выражение нет.
-     Способ не абсолютный, но из дешёвых самый надёжный.
+     FOOTER
+     The mail address is not present in the markup as a whole. The
+     HTML holds two parts — the mailbox name and the domain — in
+     data attributes, without the @ sign and without the link
+     scheme. A script assembles them when the page loads. Address
+     harvesters search the source with a regular expression and as
+     a rule do not execute JavaScript, so there is nothing for them
+     to find. Without the script the fallback "humans (at)
+     ugetgoal.com" remains — a human reads it, a regular expression
+     does not. The method is not absolute, but among the cheap ones
+     it is the most reliable.
      ============================================================ */
-  /* Линия сверху — тем же цветом, что плашка INITIALIZE в меню:
-     --ink, он же #0c1e1e. Толщина 4px: обводки плоскостей 1px,
-     и линия подвала не должна читаться как ещё одна обводка.
-     Ширина по тем же полям calc(64px + 10%), что у всей страницы,
-     поэтому её концы совпадают с левым краем заголовка и правым
-     краем плашки в меню.
-     60px под линией — ступень 3 сетки отступов: жёсткому краю
-     нужен воздух, иначе текст к нему прилипает. */
+  /* The rule on top uses the same colour as the INITIALIZE button
+     in the menu: --ink, that is #0c1e1e. Thickness 4px: the plane
+     borders are 1px, and the footer rule must not read as one more
+     border.
+     Its width follows the same calc(64px + 10%) margins as the
+     whole page, so its ends line up with the left edge of the
+     heading and the right edge of the button in the menu.
+     The 60px below the rule is step 3 of the spacing grid: a hard
+     edge needs air, otherwise the text sticks to it. */
   .footer {
     margin: 320px calc(64px + 10%) 0;
     padding-top: 60px;
@@ -835,14 +851,14 @@
   }
 
   .footer__name {
-    font-size: 19.8px;                  /* ступень 2 */
+    font-size: 19.8px;                  /* step 2 */
     font-weight: 300;
     line-height: 1.6;
     color: var(--ink);
   }
 
   .footer__line {
-    font-size: 14px;                    /* ступень 1 */
+    font-size: 14px;                    /* step 1 */
     font-weight: 300;
     line-height: 1.6;
     color: var(--ink-soft);
@@ -858,31 +874,32 @@
   .footer__mail:focus-visible { border-bottom-color: currentColor; }
 
   /* ============================================================
-     МЕНЮ — обмерено по скриншоту (2164 px по ширине).
-     Все размеры переведены в vw от той же ширины, поэтому
-     пропорции скриншота сохраняются на любом мониторе.
+     MENU — measured off the screenshot (2164 px wide).
+     Every size is converted to vw of that same width, so the
+     proportions of the screenshot hold on any monitor.
 
        padding-top     43.85 px  -> 2.0263vw
        padding-left    96.47 px  -> 4.4580vw
        padding-right  103.20 px  -> 4.7690vw
-       логотип         36.20 px  -> 1.6729vw, ls -0.03em
-       пункты меню     21.06 px  -> 0.9732vw, ls 0
-       зазор меню      62.60 px  -> 2.8927vw
-       плашка       197.2 x 71.45 px -> padding 1.149em 2.185em
+       wordmark        36.20 px  -> 1.6729vw, ls -0.03em
+       menu items      21.06 px  -> 0.9732vw, ls 0
+       menu gap        62.60 px  -> 2.8927vw
+       button       197.2 x 71.45 px -> padding 1.149em 2.185em
      ============================================================ */
 
-  /* Меню стоит в обычном потоке и занимает свою высоту.
-     Поэтому отступ до первой строки — это реальный padding,
-     а не остаток от высоты окна. */
+  /* The menu sits in normal flow and takes up its own height. So
+     the space down to the first line is real padding, not what is
+     left over from the window height. */
 
-  /* Горизонтальные отступы меню взяты те же, что у шапки:
-     calc(64px + 10%). Логотип встаёт ровно на левую границу
-     заголовка, плашка — на правую, как на скриншоте. */
+  /* The horizontal padding of the menu is the same as the
+     header's: calc(64px + 10%). The wordmark lands exactly on the
+     left edge of the heading and the button on the right one, as
+     in the screenshot. */
   .site-header {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    padding: 1.8237vw calc(64px + 10%) 0;   /* низ 0: коробка меню кончается ровно на нижнем крае плашки */
+    padding: 1.8237vw calc(64px + 10%) 0;   /* bottom 0: the menu box ends exactly at the bottom edge of the button */
     font-family: 'Manrope', Arial, sans-serif;
   }
 
@@ -890,7 +907,7 @@
     grid-column: 1;
     justify-self: start;
     font-family: 'Space Grotesk', sans-serif;
-    font-weight: 500;                   /* Space Grotesk: другого веса нет */
+    font-weight: 500;                   /* Space Grotesk: no other weight */
     font-size: 1.5056vw;
     line-height: 1;
     letter-spacing: -0.03em;
@@ -961,8 +978,9 @@
     outline-offset: 5px;
   }
 
-  /* Ниже 900px пропорции скриншота физически нечитаемы —
-     только здесь размеры фиксируются в px. Десктоп не затронут. */
+  /* Below 900px the proportions of the screenshot are physically
+     unreadable — this is the only place where sizes are pinned in
+     px. The desktop is untouched. */
   @media (max-width: 900px) {
     .site-header {
       grid-template-columns: 1fr auto;
@@ -980,11 +998,12 @@
   }
 
   /* ============================================================
-     КАРТИНКИ В КЕЙСАХ
-     Показываются целиком: ширина по плашке, высота по пропорции.
-     `max-width` вместо `width`, чтобы картинка не растягивалась
-     выше своего размера — таблицы от этого мылятся. Плашка
-     держит min-height 320px, но растёт под высокую картинку.
+     IMAGES IN CASES
+     Shown whole: the width follows the panel, the height follows
+     the aspect ratio. `max-width` instead of `width`, so that the
+     image is not stretched beyond its own size — that makes tables
+     blurry. The panel keeps min-height 320px but grows to fit a
+     tall image.
      ============================================================ */
   .case__figure img {
     display: block;
@@ -998,14 +1017,15 @@
   }
 
   /* ============================================================
-     УВЕЛИЧЕНИЕ КАРТИНКИ ПО КЛИКУ
-     На странице картинка вписана в плашку. По клику открывается
-     поверх всего в НАСТОЯЩЕМ размере: широкие таблицы иначе не
-     прочитать. Не влезает — наложение прокручивается. Больше
-     оригинала не растягивается никогда.
-     Наложение рисуется порталом в body: `backdrop-filter` на
-     плашках делает их точкой отсчёта для `fixed`, и внутри
-     плашки наложение прижалось бы к ней, а не к экрану.
+     CLICK TO ENLARGE AN IMAGE
+     On the page the image is fitted into its panel. A click opens
+     it over everything at its TRUE size: wide tables cannot be read
+     otherwise. If it does not fit, the overlay scrolls. It is never
+     stretched beyond the original.
+     The overlay is rendered through a portal into body:
+     `backdrop-filter` on the panels makes them the reference frame
+     for `fixed`, and inside a panel the overlay would attach to the
+     panel instead of to the screen.
      ============================================================ */
   .case__figure-zoom {
     display: block;
@@ -1043,9 +1063,10 @@
     display: flex;
   }
 
-  /* Центрирование через `margin: auto` на самой картинке, а не через
-     `justify-content` на обёртке: при прокрутке flex-центрирование срезает
-     верх и левый край, до них не домотать. */
+  /* Centring through `margin: auto` on the image itself rather than
+     `justify-content` on the wrapper: when the overlay scrolls, flex
+     centring cuts off the top and left edges, and they cannot be
+     scrolled back to. */
   .lightbox__image {
     display: block;
     margin: auto;

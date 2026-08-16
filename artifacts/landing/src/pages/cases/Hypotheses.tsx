@@ -84,7 +84,7 @@ export default function Hypotheses() {
         </p>
       </section>
 
-      {/* В источнике одна картинка, в самом конце, без подписи. */}
+      {/* In the source there is one image, at the very end, without a caption. */}
       <CaseFigure
         src={hypothesisTree}
         alt="The hypothesis tree as a table: each row is an audience segment, value proposition category, hook angle, narrative framing, trigger words and product."

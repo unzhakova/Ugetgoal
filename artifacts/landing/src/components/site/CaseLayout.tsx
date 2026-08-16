@@ -2,11 +2,11 @@ import type { ReactNode } from "react";
 import AnchorLink from "@/components/site/anchor-nav";
 import ImageZoom from "@/components/site/ImageZoom";
 
-/** Общая обвязка страницы кейса: обёртка, ссылка назад, заголовок, подзаголовок
- *  и лид. Дальше идёт содержание конкретного кейса.
+/** Shared shell of a case page: wrapper, back link, title, subtitle and lead.
+ *  The body of the particular case follows.
  *
- *  «All cases» ведёт на главную к блоку с кейсами — роутером, без перезагрузки
- *  страницы. */
+ *  "All cases" leads to the cases block on the home page — through the router,
+ *  without a page reload. */
 
 type Props = {
   title: ReactNode;
@@ -31,12 +31,12 @@ export default function CaseLayout({ title, meta, lead, children }: Props) {
   );
 }
 
-/** Плашка под иллюстрацию. Без `src` остаётся заглушка с подписью — в макете
- *  такие же стоят там, где картинки ещё не готовы.
+/** Panel for an illustration. Without `src` it stays a placeholder with a
+ *  caption, used wherever an image is not ready yet.
  *
- *  Картинка показывается целиком: ширина ограничена плашкой, высота считается
- *  по пропорции, обрезки нет. Больше своего размера не растягивается — иначе
- *  таблицы замылились бы. */
+ *  The image is shown whole: the width is bounded by the panel, the height
+ *  follows from the aspect ratio, nothing is cropped. It is never stretched
+ *  beyond its own size — the tables would go blurry. */
 type FigureProps = { src?: string; alt?: string; label?: string };
 
 export function CaseFigure({ src, alt, label }: FigureProps) {

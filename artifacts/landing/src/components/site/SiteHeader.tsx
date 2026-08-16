@@ -1,8 +1,9 @@
 import { Link } from "wouter";
 import AnchorLink from "@/components/site/anchor-nav";
 
-/** Пункты меню ведут на блоки главной. С главной — прокрутка на месте, со
- *  страницы кейса — переход роутером и прокрутка к блоку, без перезагрузки. */
+/** Menu items lead to blocks on the home page. From the home page it is a
+ *  scroll in place; from a case page, router navigation and a scroll to the
+ *  block, without a reload. */
 export default function SiteHeader() {
   return (
     <div className="header-wrap">
@@ -16,8 +17,8 @@ export default function SiteHeader() {
             <AnchorLink anchor="foundation">Foundation</AnchorLink>
             <AnchorLink anchor="cases">Cases</AnchorLink>
           </nav>
-          {/* Класс `initialize` остался от макета — на нём держится оформление
-              кнопки. Надпись и цель другие. */}
+          {/* The `initialize` class name is historical — the button styling
+              hangs on it. The label and the target are different. */}
           <AnchorLink className="initialize" anchor="cases">
             View Cases
           </AnchorLink>

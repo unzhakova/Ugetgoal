@@ -10,8 +10,8 @@ export default function Audience() {
       meta="Segmentation · multi-criteria decision-making · B2B"
       lead="Targeting too broad an audience can lead to negative feedback and frustration, even to the conclusion that the product is bad and needed by nobody. This could be true — or the product may simply have been offered to the wrong people."
     >
-      {/* В источнике эта картинка открывает материал, до вводного абзаца.
-          В конце на неё только ссылка словами. */}
+      {/* In the source this image opens the material, ahead of the
+          introductory paragraph. At the end it is only referred to in words. */}
       <CaseFigure
         src={segmentation}
         alt="Target audience segmentation based on Sales Navigator information: a revenue by headcount matrix marking low annual revenue, low headcount and low revenue per employee."
@@ -76,8 +76,8 @@ export default function Audience() {
           </li>
         </ul>
 
-        {/* В источнике стоит здесь — под абзацем про численность и «меньше
-            одного маркетолога на компанию». */}
+        {/* In the source it sits here — under the paragraph about headcount and
+            "fewer than one marketer per company". */}
         <CaseFigure
           src={marketersPerCompany}
           alt="Table: number of marketers and director-level marketers per company, by company headcount band."
@@ -97,7 +97,7 @@ export default function Audience() {
           </li>
         </ul>
 
-        {/* В источнике — сразу за критерием про эффективность. */}
+        {/* In the source — immediately after the efficiency criterion. */}
         <CaseFigure
           src={revenuePerEmployee}
           alt="Table: revenue per employee across revenue and headcount bands, with the rejected combinations crossed out."

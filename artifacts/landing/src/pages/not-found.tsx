@@ -1,7 +1,8 @@
 import { Link } from "wouter";
 
-/** Собственная страница вместо прежней заглушки на Tailwind: стилей Tailwind
- *  в проекте больше нет, оформление берётся из стилей сайта. */
+/** A page of our own instead of the former Tailwind placeholder: there are no
+ *  Tailwind styles in the project any more, so the styling comes from the
+ *  site's own stylesheet. */
 export default function NotFound() {
   return (
     <div className="hero-wrap">

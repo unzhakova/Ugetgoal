@@ -47,8 +47,8 @@ export default function Cpl() {
         </ul>
       </section>
 
-      {/* Порядок и подписи — из источника: четыре скриншота подряд, сначала
-          стоимость лида до и после, затем CTR до и после. */}
+      {/* Order and captions come from the source: four screenshots in a row —
+          cost per lead before and after, then CTR before and after. */}
       <CaseFigure
         src={costPerLeadBefore}
         alt="Ads manager, breakdown by country, December 2024: the United States row shows $13.23 cost per lead form submission."

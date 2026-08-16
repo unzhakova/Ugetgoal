@@ -1,6 +1,6 @@
-/** Адрес почты собирается из двух половин в момент отрисовки: в исходном
- *  тексте нет ни знака @, ни схемы ссылки, поэтому сборщику адресов не за что
- *  зацепиться. В макете то же самое делал отдельный скрипт по data-атрибутам. */
+/** The mail address is assembled from two halves at render time: the source
+ *  text carries neither an @ sign nor the link scheme, so an address harvester
+ *  has nothing to catch. */
 const BOX = "humans";
 const HOST = "ugetgoal.com";
 

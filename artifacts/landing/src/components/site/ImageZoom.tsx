@@ -1,16 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
-/** Картинка, которая по клику открывается поверх страницы.
+/** An image that opens over the page when clicked.
  *
- *  Наложение рисуется порталом в `body`, а не на месте. Причина техническая:
- *  у плашек стоит `backdrop-filter`, а он делает элемент точкой отсчёта для
- *  всего, что внутри позиционировано `fixed`. Наложение внутри плашки прижалось
- *  бы к ней, а не к экрану.
+ *  The overlay is rendered through a portal into `body` rather than in place.
+ *  The reason is technical: the figure panels carry `backdrop-filter`, and that
+ *  makes an element the reference frame for everything positioned `fixed`
+ *  inside it. An overlay inside the panel would attach to the panel instead of
+ *  to the screen.
  *
- *  В увеличенном виде картинка показывается в своём настоящем размере: широкие
- *  таблицы иначе не прочитать. Если она не влезает — наложение прокручивается.
- *  Больше оригинала не растягивается никогда. */
+ *  When enlarged, the image is shown at its true size: wide tables cannot be
+ *  read otherwise. If it does not fit, the overlay scrolls. It is never
+ *  stretched beyond the original. */
 type Props = { src: string; alt?: string };
 
 export default function ImageZoom({ src, alt }: Props) {
@@ -25,7 +26,7 @@ export default function ImageZoom({ src, alt }: Props) {
       if (event.key === "Escape") setOpen(false);
     }
 
-    // Страница под наложением не должна прокручиваться.
+    // The page under the overlay must not scroll.
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     document.addEventListener("keydown", onKeyDown);
@@ -73,8 +74,9 @@ export default function ImageZoom({ src, alt }: Props) {
                 ×
               </button>
               <div className="lightbox__scroll">
-                {/* Клик по самой картинке не закрывает: иначе не поводить по
-                    широкой таблице, не закрыв её случайно. */}
+                {/* A click on the image itself does not close it: otherwise you
+                    could not pan across a wide table without closing it by
+                    accident. */}
                 <img
                   className="lightbox__image"
                   src={src}

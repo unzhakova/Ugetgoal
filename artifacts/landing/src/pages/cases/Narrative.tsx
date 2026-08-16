@@ -9,7 +9,7 @@ export default function Narrative() {
       meta="Positioning · website narrative · Israel"
       lead="Refining the positioning and website content of a custom kitchen manufacturer to increase the average transaction value and overall revenue."
     >
-      {/* В источнике эта картинка открывает материал, до текста задачи. */}
+      {/* In the source this image opens the material, ahead of the task text. */}
       <CaseFigure
         src={taskAndResults}
         alt="Task and results summary: refine the website content to increase the average transaction value and overall revenue; ×2.3 monthly average revenue, ×1.6 average revenue per user, 8% less lost leads."
@@ -79,7 +79,7 @@ export default function Narrative() {
         </ul>
       </section>
 
-      {/* В источнике — после результатов, перед примечанием. */}
+      {/* In the source — after the results, before the note. */}
       <CaseFigure
         src={beforeAfter}
         alt="Website narrative, before and after: the old site listed services, reasons to choose the company, philosophy, pricing and team; the new one runs rapport, promise, founders, FAQ, testimonials, vision and a call to action."

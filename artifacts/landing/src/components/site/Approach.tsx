@@ -1,12 +1,10 @@
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 
-/** Вкладки блока Approach.
+/** Tabs of the Approach block.
  *
- *  В макете этим занимался скрипт, который сам искал элементы и правил им
- *  атрибуты. В React разметкой распоряжается сам React, поэтому выбранная
- *  вкладка держится в состоянии, а `aria-selected` и `aria-hidden` из него
- *  выводятся. Имена атрибутов оставлены прежними — стили завязаны именно на
- *  них, и CSS переносить не пришлось. */
+ *  The markup belongs to React, so the selected tab is held in state and
+ *  `aria-selected` and `aria-hidden` are derived from it rather than written to
+ *  the DOM by hand. The styles hang on exactly those attributes. */
 
 type Pane = { id: string; label: string; body: ReactNode };
 

@@ -11,13 +11,13 @@ import Hypotheses from "@/pages/cases/Hypotheses";
 import Narrative from "@/pages/cases/Narrative";
 import NotFound from "@/pages/not-found";
 
-/** В макете каждый кейс был отдельным файлом, и переход открывал страницу
- *  сверху. Роутер меняет содержимое, не трогая прокрутку, поэтому позицию
- *  сбрасываем сами.
+/** The router swaps the content without touching the scroll position, so the
+ *  position is reset here instead — a navigation has to open the page at the
+ *  top, the way following a link between separate pages would.
  *
- *  Если переход был к блоку — «All cases» ведёт на главную к списку кейсов, —
- *  прокручиваем к нему, а не наверх. Разметка к этому моменту уже на месте:
- *  эффекты выполняются после того, как страница отрисована. */
+ *  If the navigation targeted a block — "All cases" leads to the case list on
+ *  the home page — scroll to that block rather than to the top. The markup is
+ *  already in place by then: effects run after the page has been rendered. */
 function ScrollToTop() {
   const [location] = useLocation();
 
