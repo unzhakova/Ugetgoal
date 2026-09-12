@@ -6,8 +6,8 @@ import type { MouseEvent, ReactNode } from "react";
  *  A plain `/#cases` link makes the browser load the page again. Here the
  *  router changes the address instead, the target block is remembered right
  *  here, and the scroll reset in App picks it up: it scrolls to the block
- *  rather than to the top. If the block is not on the page (menu items still
- *  lead nowhere), the scroll goes to the top, as on an ordinary navigation. */
+ *  rather than to the top. The hash is kept in the address bar so the URL can
+ *  be copied and shared. */
 
 let pending: string | null = null;
 
@@ -33,16 +33,19 @@ export default function AnchorLink({ anchor, className, children }: Props) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
 
-    // The block is already on this page — just scroll to it. The router is no
-    // help here: the address does not change, so the scroll would not fire.
+    // The block is already on this page — update the URL and scroll to it.
+    // The router is no help here because the route itself does not change.
     const here = document.getElementById(anchor);
     if (here) {
-      here.scrollIntoView();
+      window.history.pushState(null, "", href);
+      here.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
 
     pending = anchor;
-    setLocation("/");
+    // Navigate to the home route with the hash intact. ScrollToTop consumes
+    // the pending anchor after Home has rendered.
+    setLocation(href);
   }
 
   return (

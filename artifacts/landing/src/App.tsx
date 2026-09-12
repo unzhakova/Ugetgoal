@@ -17,12 +17,16 @@ import NotFound from "@/pages/not-found";
  *
  *  If the navigation targeted a block — "All cases" leads to the case list on
  *  the home page — scroll to that block rather than to the top. The markup is
- *  already in place by then: effects run after the page has been rendered. */
+ *  already in place by then: effects run after the page has been rendered.
+ *
+ *  The current URL hash is also checked so a shared URL such as /#cases works
+ *  on a fresh visit, not only after clicking the site's navigation. */
 function ScrollToTop() {
   const [location] = useLocation();
 
   useEffect(() => {
-    const anchor = takeAnchor();
+    const hashAnchor = window.location.hash.replace(/^#/, "");
+    const anchor = takeAnchor() ?? hashAnchor;
     const target = anchor ? document.getElementById(anchor) : null;
 
     if (target) {
