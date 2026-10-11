@@ -4,6 +4,7 @@ import SiteHeader from "@/components/site/SiteHeader";
 import { takeAnchor } from "@/components/site/anchor-nav";
 import SiteFooter from "@/components/site/SiteFooter";
 import Home from "@/pages/Home";
+import SystemsApproachToMarketing from "@/pages/SystemsApproachToMarketing";
 import Audience from "@/pages/cases/Audience";
 import Saas from "@/pages/cases/Saas";
 import Cpl from "@/pages/cases/Cpl";
@@ -48,6 +49,7 @@ function App() {
         <SiteHeader />
         <Switch>
           <Route path="/" component={Home} />
+          <Route path="/systems-approach-to-marketing" component={SystemsApproachToMarketing} />
           <Route path="/cases/audience" component={Audience} />
           <Route path="/cases/saas" component={Saas} />
           <Route path="/cases/cpl" component={Cpl} />

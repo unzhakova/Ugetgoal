@@ -1101,3 +1101,538 @@
     border-color: var(--bg);
     outline: none;
   }
+
+  /* ============================================================
+     SYSTEM APPROACH COURSE
+     ============================================================ */
+  .course-page {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 140px calc(64px + 10%) 0;
+  }
+
+  .course-intro {
+    max-width: 940px;
+    padding-bottom: 180px;
+  }
+
+  .course-intro h1 {
+    max-width: 900px;
+    margin-top: 28px;
+    font-size: clamp(43.2px, 5.4vw, 86.4px);
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+  }
+
+  .course-intro p {
+    max-width: 720px;
+    margin-top: 40px;
+    color: var(--ink-soft);
+    font-size: 19.8px;
+    font-weight: 300;
+    line-height: 1.65;
+  }
+
+  .course-kicker {
+    display: block;
+    color: var(--ink-soft);
+    font-size: 9.9px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .course-layout {
+    display: grid;
+    grid-template-columns: minmax(190px, 240px) minmax(0, 760px);
+    gap: clamp(72px, 8vw, 140px);
+    align-items: start;
+  }
+
+  .course-sidebar {
+    position: sticky;
+    top: 40px;
+    align-self: start;
+  }
+
+  .course-sidebar ol {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    list-style: none;
+  }
+
+  .course-sidebar a {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 14px;
+    align-items: baseline;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(12, 30, 30, 0.14);
+    color: var(--ink-soft);
+    font-family: 'Manrope', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.35;
+    text-transform: uppercase;
+    transition: color 160ms ease, border-color 160ms ease;
+  }
+
+  .course-sidebar a span {
+    color: rgba(12, 30, 30, 0.48);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+  }
+
+  .course-sidebar a:hover,
+  .course-sidebar a:focus-visible,
+  .course-sidebar a.is-active {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+
+  .course-sidebar a:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 4px;
+  }
+
+  .course-mobile-nav {
+    display: none;
+  }
+
+  .course-content {
+    min-width: 0;
+  }
+
+  .course-chapter {
+    scroll-margin-top: 32px;
+    padding-bottom: 220px;
+  }
+
+  .course-chapter:last-child {
+    padding-bottom: 0;
+  }
+
+  .course-chapter h2 {
+    margin: 24px 0 48px;
+    font-size: clamp(39.6px, 4.2vw, 64px);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+  }
+
+  .course-chapter > p,
+  .course-chapter > ul {
+    color: var(--ink);
+    font-size: 19.8px;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  .course-chapter > p + p,
+  .course-chapter > ul + p,
+  .course-chapter > p + ul {
+    margin-top: 28px;
+  }
+
+  .course-chapter > ul,
+  .course-exercise ul {
+    padding-left: 1.25em;
+  }
+
+  .course-chapter li + li,
+  .course-exercise li + li {
+    margin-top: 8px;
+  }
+
+  .course-exercise,
+  .course-quiz-card,
+  .course-model {
+    margin-top: 56px;
+    border: 1px solid rgba(255, 255, 255, 0.48);
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.18);
+    box-shadow: 0 24px 64px rgba(6, 31, 30, 0.08);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .course-exercise {
+    padding: 40px;
+  }
+
+  .course-exercise > p,
+  .course-exercise > ul {
+    margin-top: 20px;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.65;
+  }
+
+  .course-quiz-card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: end;
+    padding: 40px;
+  }
+
+  .course-quiz-card h3 {
+    margin-top: 16px;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.15;
+  }
+
+  .course-quiz-card p {
+    max-width: 500px;
+    margin-top: 16px;
+    color: var(--ink-soft);
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  .course-button {
+    min-height: 52px;
+    padding: 14px 24px;
+    border: 1px solid var(--ink);
+    border-radius: 0;
+    background: var(--ink);
+    color: var(--bg);
+    font-family: 'Manrope', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 160ms ease, color 160ms ease, opacity 160ms ease;
+  }
+
+  .course-button:hover,
+  .course-button:focus-visible,
+  .course-button--secondary {
+    background: transparent;
+    color: var(--ink);
+  }
+
+  .course-button--secondary:hover,
+  .course-button--secondary:focus-visible {
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  .course-button:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 4px;
+  }
+
+  .course-button:disabled {
+    cursor: default;
+    opacity: 0.35;
+  }
+
+  .course-model {
+    overflow: hidden;
+    padding: 32px;
+  }
+
+  .course-model img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* The existing dialog primitive already provides focus trapping,
+     Escape handling and focus restoration. These rules provide its
+     course-specific visual treatment. */
+  .fixed.inset-0.z-50.bg-black\/80 {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: rgba(12, 30, 30, 0.76);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .course-quiz-dialog {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: 100;
+    width: min(720px, calc(100vw - 48px));
+    max-height: min(820px, calc(100dvh - 48px));
+    overflow-y: auto;
+    padding: 56px;
+    border: 1px solid rgba(255, 255, 255, 0.52);
+    border-radius: 2px;
+    background: #d9eeeb;
+    box-shadow: 0 32px 100px rgba(6, 31, 30, 0.32);
+    color: var(--ink);
+    transform: translate(-50%, -50%);
+  }
+
+  .course-quiz-dialog > button:last-child {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    opacity: 1;
+  }
+
+  .course-quiz-dialog > button:last-child:hover,
+  .course-quiz-dialog > button:last-child:focus-visible {
+    border-color: var(--ink);
+    outline: none;
+  }
+
+  .course-quiz-dialog > button:last-child svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .course-quiz-progress {
+    margin-bottom: 28px;
+    color: var(--ink-soft);
+    font-family: 'Manrope', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .course-quiz-title {
+    display: block;
+    padding-right: 24px;
+    white-space: pre-line;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  .course-quiz-context {
+    margin-top: 12px;
+    color: var(--ink-soft);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .course-quiz-answers {
+    display: grid;
+    gap: 10px;
+    margin-top: 36px;
+  }
+
+  .course-quiz-answer {
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    gap: 14px;
+    align-items: start;
+    width: 100%;
+    padding: 16px;
+    border: 1px solid rgba(12, 30, 30, 0.28);
+    border-radius: 0;
+    background: rgba(255, 255, 255, 0.24);
+    color: var(--ink);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.45;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .course-quiz-answer:hover,
+  .course-quiz-answer:focus-visible,
+  .course-quiz-answer--selected {
+    border-color: var(--ink);
+    outline: none;
+  }
+
+  .course-quiz-radio {
+    position: relative;
+    width: 18px;
+    height: 18px;
+    margin-top: 1px;
+    border: 1px solid var(--ink);
+    border-radius: 50%;
+  }
+
+  .course-quiz-answer--selected .course-quiz-radio::after {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    background: var(--ink);
+  }
+
+  .course-quiz-feedback {
+    margin-top: 24px;
+    padding: 20px;
+    border-left: 3px solid var(--ink);
+    background: rgba(255, 255, 255, 0.32);
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  .course-quiz-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .course-quiz-result .course-kicker {
+    margin-bottom: 24px;
+  }
+
+  .course-quiz-result-text {
+    margin-top: 24px;
+    color: var(--ink-soft);
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.65;
+  }
+
+  @media (max-width: 900px) {
+    .course-page {
+      padding: 100px 24px 0;
+    }
+
+    .course-intro {
+      padding-bottom: 96px;
+    }
+
+    .course-intro h1 {
+      margin-top: 20px;
+      font-size: clamp(42px, 13vw, 64px);
+    }
+
+    .course-intro p,
+    .course-chapter > p,
+    .course-chapter > ul {
+      font-size: 17px;
+      line-height: 1.65;
+    }
+
+    .course-mobile-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: grid;
+      gap: 8px;
+      margin: 0 -24px 80px;
+      padding: 14px 24px 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.46);
+      border-bottom: 1px solid rgba(12, 30, 30, 0.18);
+      background: rgba(179, 218, 213, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .course-mobile-nav label {
+      color: var(--ink-soft);
+      font-family: 'Manrope', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .course-mobile-nav select {
+      width: 100%;
+      min-height: 42px;
+      padding: 8px 36px 8px 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: var(--ink);
+      font-family: 'Manrope', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .course-mobile-nav select:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 4px;
+    }
+
+    .course-layout {
+      display: block;
+    }
+
+    .course-sidebar {
+      display: none;
+    }
+
+    .course-chapter {
+      scroll-margin-top: 112px;
+      padding-bottom: 140px;
+    }
+
+    .course-chapter h2 {
+      margin: 18px 0 36px;
+      font-size: clamp(38px, 11vw, 54px);
+    }
+
+    .course-exercise,
+    .course-quiz-card {
+      padding: 28px;
+    }
+
+    .course-quiz-card {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+
+    .course-quiz-card .course-button {
+      width: 100%;
+    }
+
+    .course-model {
+      padding: 18px;
+    }
+
+    .course-quiz-dialog {
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      max-height: none;
+      padding: 72px 24px 28px;
+      border: 0;
+      transform: none;
+    }
+
+    .course-quiz-title {
+      padding-right: 32px;
+      font-size: 24px;
+    }
+
+    .course-quiz-actions {
+      position: sticky;
+      bottom: -28px;
+      margin: 36px -24px -28px;
+      padding: 16px 24px 28px;
+      background: linear-gradient(to bottom, rgba(217, 238, 235, 0), #d9eeeb 18px);
+    }
+
+    .course-quiz-actions .course-button {
+      flex: 1;
+      padding-right: 14px;
+      padding-left: 14px;
+    }
+  }
