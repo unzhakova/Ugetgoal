@@ -10,6 +10,7 @@ import Saas from "@/pages/cases/Saas";
 import Cpl from "@/pages/cases/Cpl";
 import Hypotheses from "@/pages/cases/Hypotheses";
 import Narrative from "@/pages/cases/Narrative";
+import Artist from "@/pages/cases/Artist";
 import NotFound from "@/pages/not-found";
 
 /** The router swaps the content without touching the scroll position, so the
@@ -55,6 +56,7 @@ function App() {
           <Route path="/cases/cpl" component={Cpl} />
           <Route path="/cases/hypotheses" component={Hypotheses} />
           <Route path="/cases/narrative" component={Narrative} />
+          <Route path="/cases/artist-personality-into-design-system" component={Artist} />
           <Route component={NotFound} />
         </Switch>
         <SiteFooter />

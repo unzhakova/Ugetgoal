@@ -68,6 +68,13 @@ const CASES: Tile[] = [
     icon: "icon--flow",
     title: "Revenue per customer ×2.3",
   },
+  {
+    href: "/cases/artist-personality-into-design-system",
+    plane: "plane--mid",
+    size: "cases__tile--wide",
+    icon: "icon--nodes",
+    title: "Artist personality into design system: brand strategy & web design",
+  },
 ];
 
 export default function Home() {

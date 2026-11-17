@@ -799,6 +799,10 @@
   .case li + li { margin-top: 20px; }
 
   .case ul { list-style: none; }
+  .case ul.case__bulleted-list {
+    list-style: disc;
+    padding-left: 1.4em;
+  }
 
   /* A term in a list is marked by tone, as in the tabs */
   .case__term { color: var(--ink); }
@@ -819,6 +823,11 @@
   .case__figure {
     min-height: 320px;
     margin: 40px 0;
+  }
+
+  .artist-case__figure {
+    min-height: 0;
+    padding: 4px;
   }
 
   /* ============================================================
@@ -982,6 +991,11 @@
      unreadable — this is the only place where sizes are pinned in
      px. The desktop is untouched. */
   @media (max-width: 900px) {
+    .case__title.artist-case__title {
+      font-size: clamp(24px, 7vw, 48px);
+      line-height: 1.05;
+    }
+
     .site-header {
       grid-template-columns: 1fr auto;
       gap: 20px;
@@ -1010,6 +1024,17 @@
     max-width: 100%;
     height: auto;
     border-radius: 2px;
+  }
+
+  .case__figure video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 2px;
+  }
+
+  .artist-case__video video {
+    aspect-ratio: 1390 / 720;
   }
 
   .case__figure-caption {
