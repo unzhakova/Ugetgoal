@@ -513,8 +513,12 @@
      equals that of the longest one and does not jump on switching.
      The margin is reset: .plane carries its own page margins, and
      inside the tabs grid they are not wanted. */
+  /* align-items start: a shorter text begins at the top edge of the
+     plane, and the spare height left by the longest one stays below
+     it, instead of being split above and below a centred text. */
   .tabs__plane {
     display: grid;
+    align-items: start;
     text-align: left;
   }
 
@@ -820,15 +824,22 @@
     color: var(--ink);
   }
 
+  /* One frame for every illustration: the same 40px on all four
+     sides, whatever the case. The height follows the image, so a
+     short image does not get extra air above and below it. Only an
+     empty placeholder keeps a minimum height, otherwise it would
+     collapse to its caption. */
+  /* An image narrower than the column is never stretched (tables go
+     blurry), so the frame shrinks to it instead: width fit-content
+     keeps the 40px on the sides too, rather than leaving wide empty
+     fields around a centred image. */
   .case__figure {
-    min-height: 320px;
+    padding: 40px;
     margin: 40px 0;
+    width: fit-content;
+    max-width: 100%;
   }
-
-  .artist-case__figure {
-    min-height: 0;
-    padding: 4px;
-  }
+  div.case__figure { min-height: 320px; }
 
   /* ============================================================
      FOOTER
@@ -1037,15 +1048,31 @@
     aspect-ratio: 1390 / 720;
   }
 
+  /* A caption is secondary text, not a label: sentence case, light
+     weight, no tracking, step 1 — smaller than body text — in the
+     same muted tone as an inactive tab (#345352, 4.8:1). The caps,
+     the 600 weight and the 0.2em tracking of .plane__label made it
+     read as a heading and pull attention away from the image.
+     16px to the image against 40px to the frame edge: the caption
+     sits closer to its image than to anything else, so it reads as
+     part of it. */
   .case__figure-caption {
-    margin-top: 20px;
+    margin-top: 16px;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.5;
+    letter-spacing: 0;
+    text-transform: none;
+    color: #345352;
   }
 
   /* ============================================================
      CLICK TO ENLARGE AN IMAGE
      On the page the image is fitted into its panel. A click opens
-     it over everything at its TRUE size: wide tables cannot be read
-     otherwise. If it does not fit, the overlay scrolls. It is never
+     it over everything, fitted into the screen and seen whole. With
+     a mouse, a click on a shrunk image switches it to its TRUE size
+     for reading small print; the overlay then scrolls. On a touch
+     screen details are reached with pinch zoom. It is never
      stretched beyond the original.
      The overlay is rendered through a portal into body:
      `backdrop-filter` on the panels makes them the reference frame
@@ -1076,14 +1103,17 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 40px;
+    padding: 72px 40px;               /* 72 above and below: the fitted image
+                                         stays clear of the close button */
     background: rgba(12, 30, 30, 0.92);
     cursor: zoom-out;
   }
 
+  /* The wrapper takes the whole area inside the overlay padding, so
+     the fitted image can be bounded by it in both directions. */
   .lightbox__scroll {
-    max-width: 100%;
-    max-height: 100%;
+    width: 100%;
+    height: 100%;
     overflow: auto;
     display: flex;
   }
@@ -1091,14 +1121,27 @@
   /* Centring through `margin: auto` on the image itself rather than
      `justify-content` on the wrapper: when the overlay scrolls, flex
      centring cuts off the top and left edges, and they cannot be
-     scrolled back to. */
+     scrolled back to.
+     By default the image is fitted: it never exceeds the area in
+     either direction, so it is always seen whole. */
   .lightbox__image {
     display: block;
     margin: auto;
-    max-width: none;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
     height: auto;
+    object-fit: contain;
     cursor: default;
     border-radius: 2px;
+  }
+
+  /* With a mouse, a click switches a shrunk image to its true size */
+  .lightbox__image--zoomable { cursor: zoom-in; }
+  .lightbox__image--actual {
+    max-width: none;
+    max-height: none;
+    cursor: zoom-out;
   }
 
   .lightbox__close {
@@ -1707,8 +1750,36 @@
       grid-template-columns: minmax(0, 1fr);
       gap: 20px;
     }
-    .tabs__list { padding-top: 0; }
+    /* The three names stand in one row, like ordinary tabs: a thin
+       rule under the row, a heavier one under the selected name. The
+       dot gives way to that underline — beside three names on a
+       narrow screen it costs width the names need. The size follows
+       the screen width so all three fit without wrapping or
+       scrolling, down to a 320px phone. */
+    .tabs__list {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: stretch;
+      gap: 8px;
+      padding-top: 0;
+      border-bottom: 1px solid rgba(12, 30, 30, 0.18);
+    }
+    .tabs__tab {
+      padding: 14px 0 12px;
+      margin-bottom: -1px;
+      border-bottom: 2px solid transparent;
+      font-size: clamp(9px, 3vw, 13px);
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    .tabs__tab[aria-selected="true"] { border-bottom-color: var(--ink); }
+    .tabs__dot { display: none; }
     .tabs__plane { min-width: 0; }
+    /* On a phone the plane takes the height of the selected text only.
+       The tabs are above it, so the change of height happens below
+       where the eye goes after a tap, and a short text is not followed
+       by a screen of empty plane. */
+    .tabs__text[aria-hidden="true"] { display: none; }
     .tabs__text { overflow-wrap: anywhere; }
 
     /* Cases: one tile per row, height follows the content */
@@ -1729,5 +1800,13 @@
     .case__back { margin-bottom: 40px; }
     .case__title { font-size: clamp(38px, 11vw, 56px); }
     .case__lead { font-size: 17px; margin-bottom: 60px; }
-    .case__figure { min-height: 0; }
+    /* Illustration frames: 16px on all sides — the image gets most
+       of the narrow screen; 12px to the caption keeps it closer to
+       the image than to the frame edge */
+    .case__figure { padding: 16px; }
+    .case__figure-caption { margin-top: 12px; }
+
+    /* Overlay: 16px at the sides; 72px above and below keeps a tall
+       image clear of the close button in the corner */
+    .lightbox { padding: 72px 16px; }
   }

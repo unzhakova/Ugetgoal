@@ -9,21 +9,30 @@ import { createPortal } from "react-dom";
  *  inside it. An overlay inside the panel would attach to the panel instead of
  *  to the screen.
  *
- *  When enlarged, the image is shown at its true size: wide tables cannot be
- *  read otherwise. If it does not fit, the overlay scrolls. It is never
- *  stretched beyond the original. */
+ *  When enlarged, the image first appears whole, fitted into the screen. With a
+ *  mouse, a click on an image that had to be shrunk switches it to its true
+ *  size, so small print in wide tables can be read; the overlay then scrolls,
+ *  and another click fits it back. On a touch screen the image stays fitted and
+ *  details are reached with the browser's own pinch zoom: at true size a phone
+ *  would show only one corner of the image. It is never stretched beyond the
+ *  original. */
 type Props = { src: string; alt?: string };
+
+const FINE_POINTER = "(hover: hover) and (pointer: fine)";
 
 export default function ImageZoom({ src, alt }: Props) {
   const [open, setOpen] = useState(false);
+  const [actualSize, setActualSize] = useState(false);
+  const [zoomable, setZoomable] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
+  const image = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
     if (!open) return;
 
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") close();
     }
 
     // The page under the overlay must not scroll.
@@ -40,8 +49,27 @@ export default function ImageZoom({ src, alt }: Props) {
 
   function close() {
     setOpen(false);
+    setActualSize(false);
+    setZoomable(false);
     trigger.current?.focus();
   }
+
+  // Switching to true size only makes sense when the fitted image is smaller
+  // than the original, and only with a mouse.
+  function measure() {
+    const img = image.current;
+    if (!img) return;
+    const shrunk = img.naturalWidth > img.clientWidth + 1 || img.naturalHeight > img.clientHeight + 1;
+    setZoomable(shrunk && window.matchMedia(FINE_POINTER).matches);
+  }
+
+  const imageClassName = [
+    "lightbox__image",
+    actualSize ? "lightbox__image--actual" : "",
+    zoomable || actualSize ? "lightbox__image--zoomable" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
     <>
@@ -78,10 +106,15 @@ export default function ImageZoom({ src, alt }: Props) {
                     could not pan across a wide table without closing it by
                     accident. */}
                 <img
-                  className="lightbox__image"
+                  ref={image}
+                  className={imageClassName}
                   src={src}
                   alt={alt}
-                  onClick={(event) => event.stopPropagation()}
+                  onLoad={measure}
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    if (zoomable || actualSize) setActualSize((value) => !value);
+                  }}
                 />
               </div>
             </div>,
