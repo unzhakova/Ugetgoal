@@ -1149,7 +1149,8 @@
     cursor: zoom-out;
   }
 
-  .lightbox__close {
+  .lightbox__close,
+  .lightbox__arrow {
     position: fixed;
     top: 20px;
     right: 20px;
@@ -1170,9 +1171,25 @@
   }
 
   .lightbox__close:hover,
-  .lightbox__close:focus-visible {
+  .lightbox__close:focus-visible,
+  .lightbox__arrow:hover,
+  .lightbox__arrow:focus-visible {
     border-color: var(--bg);
     outline: none;
+  }
+
+  /* Browsing through a row of images: the arrows stand at the sides,
+     and the wider padding keeps the image clear of them. */
+  .lightbox--gallery { padding-left: 80px; padding-right: 80px; }
+  .lightbox__arrow {
+    top: 50%;
+    margin-top: -20px;
+  }
+  .lightbox__arrow--prev { right: auto; left: 20px; }
+  .lightbox__arrow[aria-disabled="true"] {
+    border-color: rgba(179, 218, 213, 0.4);
+    opacity: 0.35;
+    cursor: default;
   }
 
   /* ============================================================
@@ -1814,4 +1831,216 @@
     /* Overlay: 16px at the sides; 72px above and below keeps a tall
        image clear of the close button in the corner */
     .lightbox { padding: 72px 16px; }
+    /* No room at the sides: the arrows go into the space below the image */
+    .lightbox__arrow {
+      top: auto;
+      bottom: 16px;
+      margin-top: 0;
+    }
+  }
+
+
+
+  /* ============================================================
+     /kate — NEWSPAPER LAYOUT
+     One block of fixed width, centred: 870px, the body-text column
+     of the site. The name spans the full width; below it, two equal
+     columns — the lead and the body text on the left, the photo on
+     the right. Later sections go inside the same `.kate` block and
+     share its width.
+     Sizes come from the type scale, spacing from the spacing grid,
+     typefaces and weights from the rest of the site.
+     ============================================================ */
+  /* The space above the name is padding, not margin: the page has no
+     site header here, so a top margin would collapse through .page and
+     show the body's grey above the page background. */
+  /* Body text is set once, on the whole page: every paragraph on
+     /kate — in the header and in the sections below it — inherits the
+     same size, weight, leading, colour and justification. Only the
+     elements that differ from body text (the name, the lead, and later
+     section headings) override it.
+     Justified; the last line of each paragraph stays flush left.
+     Hyphenation evens out the gaps between words whatever the text
+     is; Russian words carry lang="ru" and follow Russian rules.
+     Only long words are hyphenated: 8 letters at the least, with 4
+     letters or more on each side of the break (hyphenate-limit-chars,
+     Chromium and Firefox; the -webkit-hyphenate-limit-before/after
+     pair is the Safari equivalent). Safari also stops a third
+     hyphenated line in a row (hyphenate-limit-lines); Chromium has
+     no such property, so there the word-length rule is the only
+     limit. */
+  .kate {
+    width: 870px;
+    margin: 0 auto;
+    padding-top: 140px;                 /* 140: top of the page → first line */
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    text-align: justify;
+    text-align-last: left;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    hyphenate-limit-chars: 8 4 4;
+    -webkit-hyphenate-limit-before: 4;
+    -webkit-hyphenate-limit-after: 4;
+    -webkit-hyphenate-limit-lines: 2;
+    hyphenate-limit-lines: 2;
+  }
+  .kate p + p { margin-top: 20px; }
+
+  .kate-head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  /* The heading typeface and weight, like every h1 on the site. The
+     name has to span the block exactly, so its size is the one value
+     here that is not a step of the scale: it follows from the block
+     width and the width of the set name. */
+  .kate-head__name {
+    grid-column: 1 / -1;
+    font-size: 105.7px;                 /* 870 / 823.1px of the name set at 100px */
+    line-height: 0.8;
+    color: var(--ink);
+    text-transform: uppercase;
+    white-space: nowrap;
+    /* The box ends at the letters: cap top to baseline. Gaps around
+       the name are then measured from the letters themselves. */
+    text-box: trim-both cap alphabetic;
+  }
+
+  .kate-head__lead {
+    font-size: 28px;                    /* step 3 */
+    line-height: 1.3;
+    color: var(--ink);
+    text-align: left;
+    hyphens: manual;
+    -webkit-hyphens: manual;
+    text-box: trim-start cap alphabetic;   /* cap top of the lead = top of the photo */
+  }
+  /* A compound word stays whole instead of breaking at its hyphen */
+  .kate-head__nowrap { white-space: nowrap; }
+
+  /* The left column stretches to the height of the row, that is, of
+     the photo. The lead stays at the top, the body text drops to the
+     bottom, and the one gap between them takes all the free space —
+     40px at the least, so the two never touch when the text grows
+     longer than the photo; then the column outgrows the photo and the
+     photo stays at the top.
+     The edges are trimmed to the letters (text-box): the cap top of
+     the lead meets the top of the photo, the baseline of the last
+     line meets its bottom. Chrome and Safari support text-box;
+     Firefox ignores it and is off by a few pixels. */
+  .kate-head__text {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .kate-head__body { margin-top: auto; }
+  .kate-head__body p:last-child { text-box: trim-end cap alphabetic; }
+
+  .kate-head__photo {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Sections below the header: Business, Research and the rest. The
+     same 870px block; paragraphs inherit body text from .kate. The
+     heading is the site's h2 (step 5, 40px below it), in capitals like
+     the name. The first sentence of each paragraph is bold: weight 600,
+     the site's weight for labels, in the darker ink.
+     The gaps show what belongs together, all from the spacing grid:
+       20   a paragraph and its own images or list
+       40   one paragraph (with its images or list) and the next;
+            also the heading and its text
+      140   between sections and before the footer — the same as from
+            the top of the page to the name
+     The site's 320px between blocks is meant for large separate
+     blocks; between sections of plain text it reads as a hole. */
+  .kate-section { margin-top: 140px; }
+  .kate-section > :not(h2) + p { margin-top: 40px; }
+  .kate + .footer { margin-top: 140px; }
+  .kate-section__title {
+    text-transform: uppercase;
+    text-align: left;
+    hyphens: manual;
+    -webkit-hyphens: manual;
+  }
+  .kate strong {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* Web addresses under a paragraph, one per line, with the same
+     bullets and indent as the bulleted lists in cases. Not justified and
+     never hyphenated: a hyphen added at a line break would read as part
+     of the address. An address too long for the line simply wraps. */
+  .kate-links {
+    margin-top: 20px;
+    padding-left: 1.4em;
+    list-style: disc;
+    text-align: left;
+    hyphens: manual;
+    -webkit-hyphens: manual;
+    overflow-wrap: anywhere;
+  }
+  /* Images under a paragraph, always in one row. One height for the
+     whole page, so all rows match: 100px, set by the AI automation
+     paragraph (four lines, 102px on desktop). Personal art is a
+     one-line paragraph, so its row is taller than its text. The width follows each image's proportions. A row wider
+     than the screen scrolls sideways instead of wrapping. Each image
+     sits in the zoom button from cases and opens larger on click. */
+  .kate-images {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+    overflow-x: auto;
+  }
+  .kate-images .case__figure-zoom {
+    flex: none;
+    max-width: none;
+  }
+  /* Drawn inside the image: the scrolling row would cut off an outline
+     outside it */
+  .kate-images .case__figure-zoom:focus-visible { outline-offset: -2px; }
+  .kate-images img {
+    display: block;
+    width: auto;
+    height: 100px;
+  }
+
+  /* Every link on the page, in the text and in the list. Underlined at
+     all times, since a phone has no hover. */
+  .kate a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  /* Narrower than the block plus the 24px phone margins: the block
+     follows the screen width, the columns stack, and the name keeps
+     spanning the full width. Body text keeps its 16px. */
+  @media (max-width: 918px) {
+    .kate {
+      width: auto;
+      margin: 0 24px;
+      padding-top: 80px;
+    }
+    /* One gap between all elements of the block — name, lead, text,
+       photo: 60px. Paragraphs inside the text keep their 20px. */
+    .kate-head {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 60px;
+    }
+    .kate-head__text { gap: 60px; }
+    .kate-head__name { font-size: calc((100vw - 48px) * 0.1215); }
+    .kate-head__lead { font-size: 19.8px; }
+    /* As from the top of the page to the name */
+    .kate-section,
+    .kate + .footer { margin-top: 80px; }
   }
