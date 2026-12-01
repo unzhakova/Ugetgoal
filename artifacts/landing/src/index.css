@@ -2001,10 +2001,8 @@
     margin-top: 20px;
     overflow-x: auto;
   }
-  .kate-images .case__figure-zoom {
-    flex: none;
-    max-width: none;
-  }
+  .kate-images > div { flex: none; }
+  .kate-images .case__figure-zoom { max-width: none; }
   /* Drawn inside the image: the scrolling row would cut off an outline
      outside it */
   .kate-images .case__figure-zoom:focus-visible { outline-offset: -2px; }
@@ -2012,6 +2010,14 @@
     display: block;
     width: auto;
     height: 100px;
+  }
+  /* A long page screenshot would shrink to a thin strip, so its small
+     version shows only the first screen: 160 by 100, the proportions of
+     a 1440 by 900 window. */
+  .kate-images .kate-images__item--top img {
+    width: 160px;
+    object-fit: cover;
+    object-position: top;
   }
 
   /* Every link on the page, in the text and in the list. Underlined at

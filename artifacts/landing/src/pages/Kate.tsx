@@ -28,9 +28,11 @@ import workoutLoggingRules from "@assets/kate/workout-logging-rules.webp";
  *  phrases are listed in the order they occur. `links` are web addresses
  *  listed under the paragraph, one per line, shown exactly as written
  *  here. `images` stand in one row under the paragraph and
- *  open larger on click, as in cases. */
+ *  open larger on click, as in cases; with `topOnly` the small image shows
+ *  only the first screen of a long page screenshot, and the enlarged one
+ *  shows all of it. */
 type InlineLink = { phrase: string; href: string };
-type RowImage = { src: string; alt: string };
+type RowImage = { src: string; alt: string; topOnly?: boolean };
 type Paragraph = {
   lead: string;
   leadHref?: string;
@@ -140,6 +142,7 @@ const SECTIONS: Section[] = [
           {
             src: kitchensAndDrumsWebsite,
             alt: "Kitchens & Drums website in Russian, from the first screen to the two brothers who run the business",
+            topOnly: true,
           },
         ],
       },
@@ -395,12 +398,12 @@ export default function Kate() {
               {paragraph.images && (
                 <div className="kate-images">
                   {paragraph.images.map((image) => (
-                    <ImageZoom
+                    <div
                       key={image.src}
-                      src={image.src}
-                      alt={image.alt}
-                      gallery={paragraph.images}
-                    />
+                      className={image.topOnly ? "kate-images__item--top" : undefined}
+                    >
+                      <ImageZoom src={image.src} alt={image.alt} gallery={paragraph.images} />
+                    </div>
                   ))}
                 </div>
               )}
