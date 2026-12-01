@@ -807,6 +807,11 @@
     list-style: disc;
     padding-left: 1.4em;
   }
+  /* A numbered list: the same spacing as the other lists, and the same
+     indent as the bulleted one, so the numbers stay inside the column */
+  .case ol { padding-left: 1.4em; }
+  .case p + ol,
+  .case ol + p { margin-top: 20px; }
 
   /* A term in a list is marked by tone, as in the tabs */
   .case__term { color: var(--ink); }
