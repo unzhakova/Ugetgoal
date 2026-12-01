@@ -12,6 +12,7 @@ import Hypotheses from "@/pages/cases/Hypotheses";
 import Narrative from "@/pages/cases/Narrative";
 import Artist from "@/pages/cases/Artist";
 import FederalServices from "@/pages/cases/FederalServices";
+import PerformanceFramework from "@/pages/cases/PerformanceFramework";
 import NotFound from "@/pages/not-found";
 
 /** The router swaps the content without touching the scroll position, so the
@@ -59,6 +60,7 @@ function App() {
           <Route path="/cases/narrative" component={Narrative} />
           <Route path="/cases/artist-personality-into-design-system" component={Artist} />
           <Route path="/cases/federal-digital-services-integration" component={FederalServices} />
+          <Route path="/cases/national-performance-measurement-framework" component={PerformanceFramework} />
           <Route component={NotFound} />
         </Switch>
         <SiteFooter />
