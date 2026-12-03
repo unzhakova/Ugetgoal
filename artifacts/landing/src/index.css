@@ -2020,6 +2020,26 @@
     object-position: top;
   }
 
+  /* Profile icons in the Get in touch block: one row, 20px under the
+     email paragraph and 20px apart, as a paragraph and its own list.
+     24px icons in the darker ink, like the links. */
+  .kate-profiles {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+    padding: 0;
+    list-style: none;
+  }
+  .kate-profiles a {
+    display: block;
+    color: var(--ink);
+  }
+  .kate-profiles svg {
+    display: block;
+    width: 24px;
+    height: 24px;
+  }
+
   /* Every link on the page, in the text and in the list. Underlined at
      all times, since a phone has no hover. */
   .kate a {

@@ -1,5 +1,8 @@
 import { Fragment, type ReactNode } from "react";
 import { Link } from "wouter";
+import type { IconType } from "react-icons";
+import { FaInstagram, FaLinkedin, FaOrcid, FaTelegram, FaThreads } from "react-icons/fa6";
+import { SiSubstack } from "react-icons/si";
 import ImageZoom from "@/components/site/ImageZoom";
 import aiAgentStructure from "@assets/kate/ai-agent-structure.png";
 import brainQuestionnaire1 from "@assets/kate/brain-balance-questionnaire-1.webp";
@@ -288,6 +291,25 @@ const SECTIONS: Section[] = [
   },
 ];
 
+/** Profiles shown as icons in the Get in touch block. Font Awesome has no
+ *  Substack mark, so that one comes from Simple Icons. */
+type Profile = { name: string; href: string; Icon: IconType };
+
+const PROFILES: Profile[] = [
+  { name: "LinkedIn", href: "https://www.linkedin.com/in/unzhakova/", Icon: FaLinkedin },
+  { name: "Substack", href: "https://triangularbrain.substack.com/", Icon: SiSubstack },
+  { name: "Threads", href: "https://www.threads.com/@k_unzhakova", Icon: FaThreads },
+  { name: "Instagram", href: "https://www.instagram.com/k_unzhakova/", Icon: FaInstagram },
+  { name: "Telegram", href: "https://t.me/unzhakova", Icon: FaTelegram },
+  { name: "ORCID", href: "https://orcid.org/0009-0008-3415-4581", Icon: FaOrcid },
+];
+
+/** The contact address is assembled at render time, as in the site footer:
+ *  the source text carries neither an @ sign nor the link scheme, so an
+ *  address harvester has nothing to catch. */
+const CONTACT_BOX = "kate";
+const CONTACT_HOST = "ugetgoal.com";
+
 /** An address written without a scheme would be treated as a path on this
  *  site, so the scheme is added. */
 function toHref(address: string) {
@@ -330,6 +352,8 @@ function withLinks(text: string, inlineLinks: InlineLink[] = []) {
  *  on the left, the photo on the right. The sections below the header sit
  *  in the same `.kate` block, so they share its width. */
 export default function Kate() {
+  const contactAddress = CONTACT_BOX + String.fromCharCode(64) + CONTACT_HOST;
+
   return (
     <main className="kate">
       <header className="kate-head">
@@ -411,6 +435,27 @@ export default function Kate() {
           ))}
         </section>
       ))}
+
+      <section className="kate-section">
+        <h2 className="kate-section__title">Get in touch</h2>
+        <p>
+          If you'd like to know more about any of the projects, experiments, or results described
+          above, I'm happy to share further details.
+        </p>
+        <p>
+          Email me directly at{" "}
+          <a href={"mail" + "to:" + contactAddress}>{contactAddress}</a>.
+        </p>
+        <ul className="kate-profiles">
+          {PROFILES.map(({ name, href, Icon }) => (
+            <li key={name}>
+              <a href={href} aria-label={name} title={name}>
+                <Icon aria-hidden="true" focusable="false" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
     </main>
   );
 }
